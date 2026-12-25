@@ -1,0 +1,890 @@
+{
+  "generated_at": "2026-12-25 18:56 UTC",
+  "is_illustrative_demo": true,
+  "brand": {
+    "agency_name": "Apex Local Digital",
+    "accent_color": "#D9481E",
+    "retainer_usd": 1500,
+    "sender_name": "Alex Morgan",
+    "sender_email": "alex@apexlocal.co",
+    "city_label": "Austin, TX",
+    "niche_label": "Dental & Medspa Clinics"
+  },
+  "summary": {
+    "total": 10,
+    "tier_s": 8,
+    "unclaimed": 5,
+    "broken_web": 3,
+    "unreplied_low": 10,
+    "avg_score": 37,
+    "total_ev_6m_usd": 4140
+  },
+  "prospects": [
+    {
+      "id": "south-congress-dental-studio",
+      "name": "South Congress Dental Studio",
+      "city": "Austin, TX",
+      "neighborhood": "South Congress",
+      "niche": "Dental Clinic",
+      "primary_category": "Dentist",
+      "suggested_categories": [
+        "Cosmetic Dentist",
+        "Emergency Dental Service",
+        "Dental Implants Periodontist",
+        "Teeth Whitening Service"
+      ],
+      "rating": 4.7,
+      "reviews": 148,
+      "claimed": false,
+      "website": "https://soco-dental-example.com",
+      "website_kind": "broken",
+      "web_http_code": 404,
+      "phone": "(512) 555-0148",
+      "email": "frontdesk@soco-dental-example.com",
+      "place_id": "ChIJDemoSoCoDental01",
+      "maps_url": "https://www.google.com/maps/search/?api=1&query=South%20Congress%20Dental%20Studio%20Austin%2C%20TX",
+      "category_count": 1,
+      "description_len": 0,
+      "has_services_menu": false,
+      "reply_rate_pct": 0.0,
+      "unreplied_low_star": 4,
+      "hours_days": 5,
+      "photo_count": 6,
+      "competitors_3mi": 24,
+      "top_competitor": "Austin Modern Dentistry",
+      "sample_low_review": {
+        "author": "Rachel M.",
+        "stars": 2,
+        "when": "3 weeks ago",
+        "text": "Tried calling twice and the website booking button is completely dead. Ended up booking my crown consult somewhere else."
+      },
+      "health_score": 15,
+      "projected_score": 88,
+      "tier": "S",
+      "gaps": [
+        {
+          "code": "unclaimed",
+          "severity": "critical",
+          "title": "Unclaimed Google Business Profile",
+          "detail": "Profile is not owner-verified. Competitors or random users can edit hours/phone, and owner cannot reply to reviews.",
+          "impact_pts": 20
+        },
+        {
+          "code": "broken_web",
+          "severity": "critical",
+          "title": "Broken Website Link (HTTP 404)",
+          "detail": "Prospects clicking the Website button on Google Maps hit a dead or error page and immediately call the next listing.",
+          "impact_pts": 15
+        },
+        {
+          "code": "unreplied_low",
+          "severity": "critical",
+          "title": "4 Unreplied 1-3 Star Reviews Visible",
+          "detail": "Prospects sort by 'Lowest' reviews first. Unanswered negative complaints directly suppress call and direction click-through.",
+          "impact_pts": 12
+        },
+        {
+          "code": "single_cat",
+          "severity": "high",
+          "title": "Only 1 Primary Category (Missing Secondary Keywords)",
+          "detail": "Profile competes on a single broad label while top-3 Map Pack rivals capture 4-6 high-intent secondary searches.",
+          "impact_pts": 11
+        },
+        {
+          "code": "no_services",
+          "severity": "high",
+          "title": "Services & Pricing Tab Empty",
+          "detail": "High-intent mobile searchers skip listings without structured services listed in Google Maps.",
+          "impact_pts": 10
+        },
+        {
+          "code": "weak_desc",
+          "severity": "medium",
+          "title": "Empty or Thin Business Description",
+          "detail": "Under-utilizing the 750-character local SEO description field hurts relevance signals for neighborhood + service searches.",
+          "impact_pts": 12
+        },
+        {
+          "code": "thin_visuals",
+          "severity": "medium",
+          "title": "Incomplete Hours or Thin Photo Gallery",
+          "detail": "Listing shows 5 operating days and 6 photos — below Local Pack trust baseline.",
+          "impact_pts": 6
+        }
+      ],
+      "modeled_missed_leads_mo": 9,
+      "modeled_monthly_leak_usd": 3450,
+      "customer_ltv_usd": 850,
+      "close_prob_pct": 6.7,
+      "agency_ev_6m_usd": 603
+    },
+    {
+      "id": "domain-glow-injectables",
+      "name": "Domain Glow Skin & Injectables",
+      "city": "Austin, TX",
+      "neighborhood": "The Domain",
+      "niche": "Medspa",
+      "primary_category": "Skin Care Clinic",
+      "suggested_categories": [
+        "Medical Spa",
+        "Cosmetic Dermatology",
+        "Laser Hair Removal Service",
+        "Facial Spa"
+      ],
+      "rating": 4.5,
+      "reviews": 94,
+      "claimed": false,
+      "website": "",
+      "website_kind": "none",
+      "web_http_code": 0,
+      "phone": "(512) 555-0133",
+      "email": "bookings@domainglow-example.com",
+      "place_id": "ChIJDemoDomainGlow04",
+      "maps_url": "https://www.google.com/maps/search/?api=1&query=Domain%20Glow%20Skin%20%26%20Injectables%20Austin%2C%20TX",
+      "category_count": 1,
+      "description_len": 0,
+      "has_services_menu": false,
+      "reply_rate_pct": 0.0,
+      "unreplied_low_star": 2,
+      "hours_days": 5,
+      "photo_count": 5,
+      "competitors_3mi": 28,
+      "top_competitor": "SkinSpirit Domain Northside",
+      "sample_low_review": {
+        "author": "Hannah S.",
+        "stars": 2,
+        "when": "3 weeks ago",
+        "text": "Couldn't tell if they offer microneedling or what hours they are open on Saturdays because the Maps profile is half blank."
+      },
+      "health_score": 15,
+      "projected_score": 88,
+      "tier": "S",
+      "gaps": [
+        {
+          "code": "unclaimed",
+          "severity": "critical",
+          "title": "Unclaimed Google Business Profile",
+          "detail": "Profile is not owner-verified. Competitors or random users can edit hours/phone, and owner cannot reply to reviews.",
+          "impact_pts": 20
+        },
+        {
+          "code": "no_web",
+          "severity": "high",
+          "title": "Missing Website / Booking URL",
+          "detail": "No clickable website or booking link configured on Google Business Profile.",
+          "impact_pts": 15
+        },
+        {
+          "code": "single_cat",
+          "severity": "high",
+          "title": "Only 1 Primary Category (Missing Secondary Keywords)",
+          "detail": "Profile competes on a single broad label while top-3 Map Pack rivals capture 4-6 high-intent secondary searches.",
+          "impact_pts": 11
+        },
+        {
+          "code": "no_services",
+          "severity": "high",
+          "title": "Services & Pricing Tab Empty",
+          "detail": "High-intent mobile searchers skip listings without structured services listed in Google Maps.",
+          "impact_pts": 10
+        },
+        {
+          "code": "unreplied_low",
+          "severity": "high",
+          "title": "2 Unreplied 1-3 Star Reviews Visible",
+          "detail": "Prospects sort by 'Lowest' reviews first. Unanswered negative complaints directly suppress call and direction click-through.",
+          "impact_pts": 8
+        },
+        {
+          "code": "weak_desc",
+          "severity": "medium",
+          "title": "Empty or Thin Business Description",
+          "detail": "Under-utilizing the 750-character local SEO description field hurts relevance signals for neighborhood + service searches.",
+          "impact_pts": 12
+        },
+        {
+          "code": "thin_visuals",
+          "severity": "medium",
+          "title": "Incomplete Hours or Thin Photo Gallery",
+          "detail": "Listing shows 5 operating days and 5 photos — below Local Pack trust baseline.",
+          "impact_pts": 6
+        }
+      ],
+      "modeled_missed_leads_mo": 7,
+      "modeled_monthly_leak_usd": 2050,
+      "customer_ltv_usd": 650,
+      "close_prob_pct": 5.3,
+      "agency_ev_6m_usd": 477
+    },
+    {
+      "id": "zilker-aesthetics-medspa",
+      "name": "Zilker Aesthetics & Laser Medspa",
+      "city": "Austin, TX",
+      "neighborhood": "Zilker",
+      "niche": "Medspa",
+      "primary_category": "Medical Spa",
+      "suggested_categories": [
+        "Laser Hair Removal Service",
+        "Skin Care Clinic",
+        "Facial Spa",
+        "Wellness Center"
+      ],
+      "rating": 4.8,
+      "reviews": 214,
+      "claimed": false,
+      "website": "https://instagram.com/zilker-aesthetics-example",
+      "website_kind": "social_only",
+      "web_http_code": 200,
+      "phone": "(512) 555-0192",
+      "email": "hello@zilker-medspa-example.com",
+      "place_id": "ChIJDemoZilkerSpa02",
+      "maps_url": "https://www.google.com/maps/search/?api=1&query=Zilker%20Aesthetics%20%26%20Laser%20Medspa%20Austin%2C%20TX",
+      "category_count": 1,
+      "description_len": 85,
+      "has_services_menu": false,
+      "reply_rate_pct": 6.0,
+      "unreplied_low_star": 3,
+      "hours_days": 6,
+      "photo_count": 11,
+      "competitors_3mi": 19,
+      "top_competitor": "Viva Day Spa + Med Spa",
+      "sample_low_review": {
+        "author": "Lauren K.",
+        "stars": 1,
+        "when": "2 weeks ago",
+        "text": "No pricing listed anywhere on Google and waited 25 minutes past my Botox appointment without an update."
+      },
+      "health_score": 29,
+      "projected_score": 88,
+      "tier": "S",
+      "gaps": [
+        {
+          "code": "unclaimed",
+          "severity": "critical",
+          "title": "Unclaimed Google Business Profile",
+          "detail": "Profile is not owner-verified. Competitors or random users can edit hours/phone, and owner cannot reply to reviews.",
+          "impact_pts": 20
+        },
+        {
+          "code": "unreplied_low",
+          "severity": "critical",
+          "title": "3 Unreplied 1-3 Star Reviews Visible",
+          "detail": "Prospects sort by 'Lowest' reviews first. Unanswered negative complaints directly suppress call and direction click-through.",
+          "impact_pts": 10
+        },
+        {
+          "code": "single_cat",
+          "severity": "high",
+          "title": "Only 1 Primary Category (Missing Secondary Keywords)",
+          "detail": "Profile competes on a single broad label while top-3 Map Pack rivals capture 4-6 high-intent secondary searches.",
+          "impact_pts": 11
+        },
+        {
+          "code": "no_services",
+          "severity": "high",
+          "title": "Services & Pricing Tab Empty",
+          "detail": "High-intent mobile searchers skip listings without structured services listed in Google Maps.",
+          "impact_pts": 10
+        },
+        {
+          "code": "social_web",
+          "severity": "medium",
+          "title": "Website links to social page instead of booking site",
+          "detail": "High-intent searchers drop off when forced into a social feed instead of a direct booking/service page.",
+          "impact_pts": 8
+        },
+        {
+          "code": "weak_desc",
+          "severity": "medium",
+          "title": "Short Business Description (85/750 chars)",
+          "detail": "Under-utilizing the 750-character local SEO description field hurts relevance signals for neighborhood + service searches.",
+          "impact_pts": 8
+        }
+      ],
+      "modeled_missed_leads_mo": 9,
+      "modeled_monthly_leak_usd": 2650,
+      "customer_ltv_usd": 650,
+      "close_prob_pct": 5.3,
+      "agency_ev_6m_usd": 477
+    },
+    {
+      "id": "mueller-family-dental",
+      "name": "Mueller Park Family Dental",
+      "city": "Austin, TX",
+      "neighborhood": "Mueller",
+      "niche": "Dental Clinic",
+      "primary_category": "Dentist",
+      "suggested_categories": [
+        "Emergency Dental Service",
+        "Teeth Whitening Service",
+        "Pediatric Dentist",
+        "Dental Hygienist"
+      ],
+      "rating": 4.4,
+      "reviews": 119,
+      "claimed": false,
+      "website": "https://mueller-dental-example.com",
+      "website_kind": "healthy",
+      "web_http_code": 200,
+      "phone": "(512) 555-0129",
+      "email": "team@mueller-dental-example.com",
+      "place_id": "ChIJDemoMueller06",
+      "maps_url": "https://www.google.com/maps/search/?api=1&query=Mueller%20Park%20Family%20Dental%20Austin%2C%20TX",
+      "category_count": 1,
+      "description_len": 60,
+      "has_services_menu": false,
+      "reply_rate_pct": 4.0,
+      "unreplied_low_star": 4,
+      "hours_days": 4,
+      "photo_count": 7,
+      "competitors_3mi": 21,
+      "top_competitor": "Swish Dental Mueller",
+      "sample_low_review": {
+        "author": "Megan P.",
+        "stars": 1,
+        "when": "2 weeks ago",
+        "text": "Drove over on Friday afternoon because Google said Open, doors were locked at 2pm."
+      },
+      "health_score": 33,
+      "projected_score": 88,
+      "tier": "S",
+      "gaps": [
+        {
+          "code": "unclaimed",
+          "severity": "critical",
+          "title": "Unclaimed Google Business Profile",
+          "detail": "Profile is not owner-verified. Competitors or random users can edit hours/phone, and owner cannot reply to reviews.",
+          "impact_pts": 20
+        },
+        {
+          "code": "unreplied_low",
+          "severity": "critical",
+          "title": "4 Unreplied 1-3 Star Reviews Visible",
+          "detail": "Prospects sort by 'Lowest' reviews first. Unanswered negative complaints directly suppress call and direction click-through.",
+          "impact_pts": 12
+        },
+        {
+          "code": "single_cat",
+          "severity": "high",
+          "title": "Only 1 Primary Category (Missing Secondary Keywords)",
+          "detail": "Profile competes on a single broad label while top-3 Map Pack rivals capture 4-6 high-intent secondary searches.",
+          "impact_pts": 11
+        },
+        {
+          "code": "no_services",
+          "severity": "high",
+          "title": "Services & Pricing Tab Empty",
+          "detail": "High-intent mobile searchers skip listings without structured services listed in Google Maps.",
+          "impact_pts": 10
+        },
+        {
+          "code": "weak_desc",
+          "severity": "medium",
+          "title": "Short Business Description (60/750 chars)",
+          "detail": "Under-utilizing the 750-character local SEO description field hurts relevance signals for neighborhood + service searches.",
+          "impact_pts": 8
+        },
+        {
+          "code": "thin_visuals",
+          "severity": "medium",
+          "title": "Incomplete Hours or Thin Photo Gallery",
+          "detail": "Listing shows 4 operating days and 7 photos — below Local Pack trust baseline.",
+          "impact_pts": 6
+        }
+      ],
+      "modeled_missed_leads_mo": 6,
+      "modeled_monthly_leak_usd": 2300,
+      "customer_ltv_usd": 850,
+      "close_prob_pct": 5.3,
+      "agency_ev_6m_usd": 477
+    },
+    {
+      "id": "cedar-park-laser-skin",
+      "name": "Cedar Park Laser & Derm Lounge",
+      "city": "Austin, TX",
+      "neighborhood": "Cedar Park",
+      "niche": "Medspa",
+      "primary_category": "Laser Hair Removal Service",
+      "suggested_categories": [
+        "Medical Spa",
+        "Skin Care Clinic",
+        "Facial Spa",
+        "Electrolysis Hair Removal Service"
+      ],
+      "rating": 4.6,
+      "reviews": 134,
+      "claimed": false,
+      "website": "https://cedarpark-laser-example.com",
+      "website_kind": "healthy",
+      "web_http_code": 200,
+      "phone": "(512) 555-0177",
+      "email": "hello@cedarpark-laser-example.com",
+      "place_id": "ChIJDemoCedarPark09",
+      "maps_url": "https://www.google.com/maps/search/?api=1&query=Cedar%20Park%20Laser%20%26%20Derm%20Lounge%20Austin%2C%20TX",
+      "category_count": 1,
+      "description_len": 0,
+      "has_services_menu": false,
+      "reply_rate_pct": 8.0,
+      "unreplied_low_star": 2,
+      "hours_days": 6,
+      "photo_count": 12,
+      "competitors_3mi": 14,
+      "top_competitor": "Milan Laser Hair Removal",
+      "sample_low_review": {
+        "author": "Sofia G.",
+        "stars": 2,
+        "when": "2 months ago",
+        "text": "Great nurses, impossible to reach anyone via Google messaging to reschedule."
+      },
+      "health_score": 34,
+      "projected_score": 88,
+      "tier": "S",
+      "gaps": [
+        {
+          "code": "unclaimed",
+          "severity": "critical",
+          "title": "Unclaimed Google Business Profile",
+          "detail": "Profile is not owner-verified. Competitors or random users can edit hours/phone, and owner cannot reply to reviews.",
+          "impact_pts": 20
+        },
+        {
+          "code": "single_cat",
+          "severity": "high",
+          "title": "Only 1 Primary Category (Missing Secondary Keywords)",
+          "detail": "Profile competes on a single broad label while top-3 Map Pack rivals capture 4-6 high-intent secondary searches.",
+          "impact_pts": 11
+        },
+        {
+          "code": "no_services",
+          "severity": "high",
+          "title": "Services & Pricing Tab Empty",
+          "detail": "High-intent mobile searchers skip listings without structured services listed in Google Maps.",
+          "impact_pts": 10
+        },
+        {
+          "code": "unreplied_low",
+          "severity": "high",
+          "title": "2 Unreplied 1-3 Star Reviews Visible",
+          "detail": "Prospects sort by 'Lowest' reviews first. Unanswered negative complaints directly suppress call and direction click-through.",
+          "impact_pts": 8
+        },
+        {
+          "code": "weak_desc",
+          "severity": "medium",
+          "title": "Empty or Thin Business Description",
+          "detail": "Under-utilizing the 750-character local SEO description field hurts relevance signals for neighborhood + service searches.",
+          "impact_pts": 12
+        }
+      ],
+      "modeled_missed_leads_mo": 6,
+      "modeled_monthly_leak_usd": 1750,
+      "customer_ltv_usd": 650,
+      "close_prob_pct": 5.3,
+      "agency_ev_6m_usd": 477
+    },
+    {
+      "id": "westlake-implant-smiles",
+      "name": "Westlake Implant & Family Dentistry",
+      "city": "Austin, TX",
+      "neighborhood": "West Lake Hills",
+      "niche": "Dental Clinic",
+      "primary_category": "Dentist",
+      "suggested_categories": [
+        "Dental Implants Periodontist",
+        "Pediatric Dentist",
+        "Cosmetic Dentist",
+        "Orthodontist"
+      ],
+      "rating": 4.6,
+      "reviews": 312,
+      "claimed": true,
+      "website": "https://westlake-smiles-example.com",
+      "website_kind": "broken",
+      "web_http_code": 503,
+      "phone": "(512) 555-0174",
+      "email": "care@westlake-smiles-example.com",
+      "place_id": "ChIJDemoWestlake03",
+      "maps_url": "https://www.google.com/maps/search/?api=1&query=Westlake%20Implant%20%26%20Family%20Dentistry%20Austin%2C%20TX",
+      "category_count": 2,
+      "description_len": 140,
+      "has_services_menu": false,
+      "reply_rate_pct": 12.0,
+      "unreplied_low_star": 5,
+      "hours_days": 5,
+      "photo_count": 14,
+      "competitors_3mi": 17,
+      "top_competitor": "Westlake Hills Dental Arts",
+      "sample_low_review": {
+        "author": "David T.",
+        "stars": 2,
+        "when": "1 month ago",
+        "text": "Great hygienists, but billing confusion after my implant consult and nobody ever responded to my follow-up."
+      },
+      "health_score": 45,
+      "projected_score": 88,
+      "tier": "S",
+      "gaps": [
+        {
+          "code": "broken_web",
+          "severity": "critical",
+          "title": "Broken Website Link (HTTP 503)",
+          "detail": "Prospects clicking the Website button on Google Maps hit a dead or error page and immediately call the next listing.",
+          "impact_pts": 15
+        },
+        {
+          "code": "unreplied_low",
+          "severity": "critical",
+          "title": "5 Unreplied 1-3 Star Reviews Visible",
+          "detail": "Prospects sort by 'Lowest' reviews first. Unanswered negative complaints directly suppress call and direction click-through.",
+          "impact_pts": 12
+        },
+        {
+          "code": "no_services",
+          "severity": "high",
+          "title": "Services & Pricing Tab Empty",
+          "detail": "High-intent mobile searchers skip listings without structured services listed in Google Maps.",
+          "impact_pts": 10
+        },
+        {
+          "code": "weak_desc",
+          "severity": "medium",
+          "title": "Short Business Description (140/750 chars)",
+          "detail": "Under-utilizing the 750-character local SEO description field hurts relevance signals for neighborhood + service searches.",
+          "impact_pts": 8
+        },
+        {
+          "code": "few_cats",
+          "severity": "medium",
+          "title": "Only 2 GBP categories configured",
+          "detail": "Missing high-margin secondary service categories limits Local Pack visibility for specific treatment/service queries.",
+          "impact_pts": 6
+        }
+      ],
+      "modeled_missed_leads_mo": 8,
+      "modeled_monthly_leak_usd": 3050,
+      "customer_ltv_usd": 850,
+      "close_prob_pct": 5.0,
+      "agency_ev_6m_usd": 450
+    },
+    {
+      "id": "eastside-radiance-medspa",
+      "name": "Eastside Radiance MedSpa",
+      "city": "Austin, TX",
+      "neighborhood": "East Austin",
+      "niche": "Medspa",
+      "primary_category": "Medical Spa",
+      "suggested_categories": [
+        "Laser Hair Removal Service",
+        "Skin Care Clinic",
+        "Weight Loss Service",
+        "Facial Spa"
+      ],
+      "rating": 4.7,
+      "reviews": 88,
+      "claimed": true,
+      "website": "https://eastside-radiance-example.com",
+      "website_kind": "broken",
+      "web_http_code": 404,
+      "phone": "(512) 555-0185",
+      "email": "info@eastside-radiance-example.com",
+      "place_id": "ChIJDemoEastsideSpa07",
+      "maps_url": "https://www.google.com/maps/search/?api=1&query=Eastside%20Radiance%20MedSpa%20Austin%2C%20TX",
+      "category_count": 1,
+      "description_len": 95,
+      "has_services_menu": false,
+      "reply_rate_pct": 15.0,
+      "unreplied_low_star": 1,
+      "hours_days": 6,
+      "photo_count": 10,
+      "competitors_3mi": 22,
+      "top_competitor": "Hiatus Spa + Retreat",
+      "sample_low_review": {
+        "author": "Tessa W.",
+        "stars": 2,
+        "when": "1 month ago",
+        "text": "Loved my Hydrafacial last year, tried to rebook online today and the website link is broken."
+      },
+      "health_score": 42,
+      "projected_score": 88,
+      "tier": "S",
+      "gaps": [
+        {
+          "code": "broken_web",
+          "severity": "critical",
+          "title": "Broken Website Link (HTTP 404)",
+          "detail": "Prospects clicking the Website button on Google Maps hit a dead or error page and immediately call the next listing.",
+          "impact_pts": 15
+        },
+        {
+          "code": "single_cat",
+          "severity": "high",
+          "title": "Only 1 Primary Category (Missing Secondary Keywords)",
+          "detail": "Profile competes on a single broad label while top-3 Map Pack rivals capture 4-6 high-intent secondary searches.",
+          "impact_pts": 11
+        },
+        {
+          "code": "no_services",
+          "severity": "high",
+          "title": "Services & Pricing Tab Empty",
+          "detail": "High-intent mobile searchers skip listings without structured services listed in Google Maps.",
+          "impact_pts": 10
+        },
+        {
+          "code": "unreplied_low",
+          "severity": "high",
+          "title": "1 Unreplied 1-3 Star Reviews Visible",
+          "detail": "Prospects sort by 'Lowest' reviews first. Unanswered negative complaints directly suppress call and direction click-through.",
+          "impact_pts": 6
+        },
+        {
+          "code": "weak_desc",
+          "severity": "medium",
+          "title": "Short Business Description (95/750 chars)",
+          "detail": "Under-utilizing the 750-character local SEO description field hurts relevance signals for neighborhood + service searches.",
+          "impact_pts": 8
+        }
+      ],
+      "modeled_missed_leads_mo": 5,
+      "modeled_monthly_leak_usd": 1450,
+      "customer_ltv_usd": 650,
+      "close_prob_pct": 4.1,
+      "agency_ev_6m_usd": 369
+    },
+    {
+      "id": "round-rock-emergency-dental",
+      "name": "Round Rock Urgent & General Dental",
+      "city": "Austin, TX",
+      "neighborhood": "Round Rock",
+      "niche": "Dental Clinic",
+      "primary_category": "Emergency Dental Service",
+      "suggested_categories": [
+        "Dentist",
+        "Endodontist",
+        "Oral Surgeon",
+        "Dental Clinic"
+      ],
+      "rating": 4.3,
+      "reviews": 187,
+      "claimed": true,
+      "website": "",
+      "website_kind": "none",
+      "web_http_code": 0,
+      "phone": "(512) 555-0142",
+      "email": "urgent@rr-dental-example.com",
+      "place_id": "ChIJDemoRoundRock10",
+      "maps_url": "https://www.google.com/maps/search/?api=1&query=Round%20Rock%20Urgent%20%26%20General%20Dental%20Austin%2C%20TX",
+      "category_count": 1,
+      "description_len": 120,
+      "has_services_menu": false,
+      "reply_rate_pct": 10.0,
+      "unreplied_low_star": 6,
+      "hours_days": 7,
+      "photo_count": 6,
+      "competitors_3mi": 26,
+      "top_competitor": "Round Rock Modern Dentistry",
+      "sample_low_review": {
+        "author": "Kevin L.",
+        "stars": 1,
+        "when": "1 week ago",
+        "text": "Had a cracked molar and couldn't find any website or emergency intake form on Google Maps."
+      },
+      "health_score": 38,
+      "projected_score": 88,
+      "tier": "S",
+      "gaps": [
+        {
+          "code": "unreplied_low",
+          "severity": "critical",
+          "title": "6 Unreplied 1-3 Star Reviews Visible",
+          "detail": "Prospects sort by 'Lowest' reviews first. Unanswered negative complaints directly suppress call and direction click-through.",
+          "impact_pts": 12
+        },
+        {
+          "code": "no_web",
+          "severity": "high",
+          "title": "Missing Website / Booking URL",
+          "detail": "No clickable website or booking link configured on Google Business Profile.",
+          "impact_pts": 15
+        },
+        {
+          "code": "single_cat",
+          "severity": "high",
+          "title": "Only 1 Primary Category (Missing Secondary Keywords)",
+          "detail": "Profile competes on a single broad label while top-3 Map Pack rivals capture 4-6 high-intent secondary searches.",
+          "impact_pts": 11
+        },
+        {
+          "code": "no_services",
+          "severity": "high",
+          "title": "Services & Pricing Tab Empty",
+          "detail": "High-intent mobile searchers skip listings without structured services listed in Google Maps.",
+          "impact_pts": 10
+        },
+        {
+          "code": "weak_desc",
+          "severity": "medium",
+          "title": "Short Business Description (120/750 chars)",
+          "detail": "Under-utilizing the 750-character local SEO description field hurts relevance signals for neighborhood + service searches.",
+          "impact_pts": 8
+        },
+        {
+          "code": "thin_visuals",
+          "severity": "medium",
+          "title": "Incomplete Hours or Thin Photo Gallery",
+          "detail": "Listing shows 7 operating days and 6 photos — below Local Pack trust baseline.",
+          "impact_pts": 4
+        }
+      ],
+      "modeled_missed_leads_mo": 7,
+      "modeled_monthly_leak_usd": 2700,
+      "customer_ltv_usd": 850,
+      "close_prob_pct": 3.6,
+      "agency_ev_6m_usd": 324
+    },
+    {
+      "id": "barton-creek-ortho",
+      "name": "Barton Creek Orthodontics & Aligners",
+      "city": "Austin, TX",
+      "neighborhood": "Barton Creek",
+      "niche": "Dental Clinic",
+      "primary_category": "Orthodontist",
+      "suggested_categories": [
+        "Dentist",
+        "Cosmetic Dentist",
+        "Pediatric Dentist"
+      ],
+      "rating": 4.9,
+      "reviews": 176,
+      "claimed": true,
+      "website": "https://bartoncreek-ortho-example.com",
+      "website_kind": "healthy",
+      "web_http_code": 200,
+      "phone": "(512) 555-0161",
+      "email": "office@bartoncreek-ortho-example.com",
+      "place_id": "ChIJDemoBartonOrtho05",
+      "maps_url": "https://www.google.com/maps/search/?api=1&query=Barton%20Creek%20Orthodontics%20%26%20Aligners%20Austin%2C%20TX",
+      "category_count": 1,
+      "description_len": 110,
+      "has_services_menu": false,
+      "reply_rate_pct": 18.0,
+      "unreplied_low_star": 2,
+      "hours_days": 5,
+      "photo_count": 9,
+      "competitors_3mi": 15,
+      "top_competitor": "Austin Orthodontic Arts",
+      "sample_low_review": {
+        "author": "Carlos R.",
+        "stars": 3,
+        "when": "1 month ago",
+        "text": "Doctor is awesome but parking instructions weren't clear on Google Maps and front desk felt rushed."
+      },
+      "health_score": 55,
+      "projected_score": 88,
+      "tier": "A",
+      "gaps": [
+        {
+          "code": "single_cat",
+          "severity": "high",
+          "title": "Only 1 Primary Category (Missing Secondary Keywords)",
+          "detail": "Profile competes on a single broad label while top-3 Map Pack rivals capture 4-6 high-intent secondary searches.",
+          "impact_pts": 11
+        },
+        {
+          "code": "no_services",
+          "severity": "high",
+          "title": "Services & Pricing Tab Empty",
+          "detail": "High-intent mobile searchers skip listings without structured services listed in Google Maps.",
+          "impact_pts": 10
+        },
+        {
+          "code": "unreplied_low",
+          "severity": "high",
+          "title": "2 Unreplied 1-3 Star Reviews Visible",
+          "detail": "Prospects sort by 'Lowest' reviews first. Unanswered negative complaints directly suppress call and direction click-through.",
+          "impact_pts": 8
+        },
+        {
+          "code": "weak_desc",
+          "severity": "medium",
+          "title": "Short Business Description (110/750 chars)",
+          "detail": "Under-utilizing the 750-character local SEO description field hurts relevance signals for neighborhood + service searches.",
+          "impact_pts": 8
+        }
+      ],
+      "modeled_missed_leads_mo": 5,
+      "modeled_monthly_leak_usd": 1900,
+      "customer_ltv_usd": 850,
+      "close_prob_pct": 2.7,
+      "agency_ev_6m_usd": 243
+    },
+    {
+      "id": "lakeway-cosmetic-dentistry",
+      "name": "Lakeway Veneers & Cosmetic Dentistry",
+      "city": "Austin, TX",
+      "neighborhood": "Lakeway",
+      "niche": "Dental Clinic",
+      "primary_category": "Cosmetic Dentist",
+      "suggested_categories": [
+        "Dentist",
+        "Dental Implants Periodontist",
+        "Teeth Whitening Service"
+      ],
+      "rating": 4.8,
+      "reviews": 265,
+      "claimed": true,
+      "website": "https://lakeway-cosmetic-example.com",
+      "website_kind": "healthy",
+      "web_http_code": 200,
+      "phone": "(512) 555-0155",
+      "email": "concierge@lakeway-cosmetic-example.com",
+      "place_id": "ChIJDemoLakeway08",
+      "maps_url": "https://www.google.com/maps/search/?api=1&query=Lakeway%20Veneers%20%26%20Cosmetic%20Dentistry%20Austin%2C%20TX",
+      "category_count": 2,
+      "description_len": 210,
+      "has_services_menu": false,
+      "reply_rate_pct": 22.0,
+      "unreplied_low_star": 3,
+      "hours_days": 5,
+      "photo_count": 18,
+      "competitors_3mi": 11,
+      "top_competitor": "Lake Travis Dental",
+      "sample_low_review": {
+        "author": "Brent H.",
+        "stars": 2,
+        "when": "3 weeks ago",
+        "text": "Expected clearer veneer pricing breakdown upfront before paying for the consultation."
+      },
+      "health_score": 66,
+      "projected_score": 88,
+      "tier": "A",
+      "gaps": [
+        {
+          "code": "unreplied_low",
+          "severity": "critical",
+          "title": "3 Unreplied 1-3 Star Reviews Visible",
+          "detail": "Prospects sort by 'Lowest' reviews first. Unanswered negative complaints directly suppress call and direction click-through.",
+          "impact_pts": 10
+        },
+        {
+          "code": "no_services",
+          "severity": "high",
+          "title": "Services & Pricing Tab Empty",
+          "detail": "High-intent mobile searchers skip listings without structured services listed in Google Maps.",
+          "impact_pts": 10
+        },
+        {
+          "code": "few_cats",
+          "severity": "medium",
+          "title": "Only 2 GBP categories configured",
+          "detail": "Missing high-margin secondary service categories limits Local Pack visibility for specific treatment/service queries.",
+          "impact_pts": 6
+        }
+      ],
+      "modeled_missed_leads_mo": 5,
+      "modeled_monthly_leak_usd": 1900,
+      "customer_ltv_usd": 850,
+      "close_prob_pct": 2.7,
+      "agency_ev_6m_usd": 243
+    }
+  ]
+}
