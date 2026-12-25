@@ -127,14 +127,16 @@
     ctx.fillText(fitText(ctx, p.name, pw - 56), x + 26, py + 228);
 
     // Rating + Category
-    ctx.fillStyle = "#D97706";
+    const hasRev = Number(p.reviews || 0) > 0;
+    ctx.fillStyle = hasRev ? "#D97706" : "#64748B";
     ctx.font = '700 17px "DM Sans", sans-serif';
-    ctx.fillText(`${p.rating.toFixed(1)} ★★★★★`, x + 26, py + 258);
+    ctx.fillText(hasRev ? `${p.rating.toFixed(1)} ★★★★★` : "Live OSM", x + 26, py + 258);
     ctx.fillStyle = "#5B6472";
     ctx.font = '500 16px "DM Sans", sans-serif';
+    const revPrefix = hasRev ? `(${p.reviews} reviews) · ` : "Directory · ";
     const catRaw = isAfter
-      ? `(${p.reviews} reviews) · ${p.primary_category}${p.suggested_categories?.[0] ? ` + ${p.suggested_categories[0]}` : ""}`
-      : `(${p.reviews} reviews) · ${p.primary_category} (${p.category_count} cat)`;
+      ? `${revPrefix}${p.primary_category}${p.suggested_categories?.[0] ? ` + ${p.suggested_categories[0]}` : ""}`
+      : `${revPrefix}${p.primary_category} (${p.category_count} cat)`;
     ctx.fillText(fitText(ctx, catRaw, pw - 180), x + 152, py + 258);
 
     // Google Maps Action Pills
@@ -194,8 +196,9 @@
 
     ctx.fillStyle = "#9BA3B4";
     ctx.font = '500 20px "DM Sans", -apple-system, sans-serif';
+    const headerRating = Number(p.reviews || 0) > 0 ? `${p.rating.toFixed(1)}★ (${p.reviews} reviews)` : "Live OSM Directory";
     ctx.fillText(
-      fitText(ctx, `Google Business Profile Visual Simulation  ·  ${p.neighborhood}, ${p.city}  ·  ${p.rating.toFixed(1)}★ (${p.reviews} reviews)`, W - 440),
+      fitText(ctx, `Google Business Profile Visual Simulation  ·  ${p.neighborhood}, ${p.city}  ·  ${headerRating}`, W - 440),
       64,
       104
     );

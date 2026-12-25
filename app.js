@@ -116,6 +116,7 @@
       if (p.unreplied_low_star > 0) badges.push(el("span", { className: "tag tag-warn", text: `${p.unreplied_low_star} Unreplied Low★` }));
       if (!badges.length) badges.push(el("span", { className: "tag", text: `${p.gaps.length} Gaps` }));
 
+      const revMeta = p.reviews > 0 ? `${p.rating.toFixed(1)}★ (${p.reviews})` : "Live OSM (import CSV for Google reviews)";
       return el(
         "tr",
         {
@@ -130,7 +131,7 @@
         [
           el("th", { scope: "row" }, [
             el("span", { className: "biz-name", text: p.name }),
-            el("span", { className: "biz-sub", text: `${p.neighborhood} · ${p.rating.toFixed(1)}★ (${p.reviews})` }),
+            el("span", { className: "biz-sub", text: `${p.neighborhood} · ${revMeta}` }),
           ]),
           el("td", { className: "num" }, [el("span", { className: `score-pill ${scoreCls}`, text: `${p.health_score}/100` })]),
           el("td", {}, [el("div", { className: "gap-badges" }, badges.slice(0, 2))]),
@@ -258,7 +259,7 @@
           el("div", { className: "dossier-meta" }, [
             el("span", { text: `${p.neighborhood}, ${p.city}` }),
             el("span", { text: "·" }),
-            el("span", { text: `${p.rating.toFixed(1)}★ (${p.reviews} reviews)` }),
+            el("span", { text: p.reviews > 0 ? `${p.rating.toFixed(1)}★ (${p.reviews} reviews)` : "Live OSM directory (upload CSV for Google review metrics)" }),
             el("span", { text: "·" }),
             el("span", { className: `score-pill ${scoreCls}`, text: `${p.health_score} → ${p.projected_score}/100` }),
           ]),
