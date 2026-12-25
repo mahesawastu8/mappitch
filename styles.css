@@ -168,6 +168,14 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; 
   width: 24px; height: 24px; border-radius: 999px; border: 2px solid var(--surface);
   box-shadow: 0 0 0 1px var(--border-strong); cursor: pointer;
 }
+.wl-actions {
+  grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+.file-btn { cursor: pointer; }
+.empty-cell { text-align: center; color: var(--ink-3); padding: 24px; }
+.err-cell { padding: 24px; color: var(--crit); }
+.confirm-copy-wrap { margin-top: 8px; }
 
 /* Filter Toolbar */
 .studio-toolbar {

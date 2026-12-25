@@ -1,0 +1,365 @@
+"use strict";
+
+/* MapPitch Asset Renderers — Retina Dual-iPhone PNG, 2-Page Consultancy PDF, Offline Vector SVG QR Stand */
+(() => {
+  const esc = (s) =>
+    String(s ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+
+  const fmtUsd = (n) => "$" + Math.round(Number(n) || 0).toLocaleString("en-US");
+
+  function fitText(ctx, text, maxW) {
+    let out = String(text || "");
+    while (out.length > 6 && ctx.measureText(out).width > maxW) {
+      out = out.slice(0, -2) + "…";
+    }
+    return out;
+  }
+
+  function drawRoundedRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, r);
+  }
+
+  function buildPhoneRows(p, isAfter) {
+    if (isAfter) {
+      return [
+        ["Owner Verified", "Profile locked against competitor & public edits"],
+        ["Direct Booking Link", "Verified HTTPS appointment URL + UTM tracking live"],
+        ["Services & Pricing", `Structured ${p.niche} service catalog + local keywords`],
+        ["Review Trust Engine", "100% owner responses + 1-tap QR review stand active"],
+        ["Local Pack Signals", `5 categories + 750-char ${p.neighborhood} SEO copy + weekly posts`],
+      ];
+    }
+    return [
+      ["Ownership Status", p.claimed === false ? "UNCLAIMED — anyone can suggest edits to hours/phone" : "Claimed, but key optimization signals missing"],
+      ["Website Health", p.website_kind === "broken" ? `BROKEN LINK (HTTP ${p.web_http_code || 404}) — losing ready-to-book clicks` : p.website_kind === "none" ? "NO WEBSITE LINK configured on Google Maps" : "Social/thin link without conversion tracking"],
+      ["Services & Menu", p.has_services_menu ? "Basic list only" : "EMPTY — high-intent mobile searchers bounce to rivals"],
+      ["Low-Star Reviews", p.unreplied_low_star > 0 ? `${p.unreplied_low_star} unanswered 1-3★ reviews visible at top of feed` : `Only ${p.reply_rate_pct}% owner reply rate`],
+      ["Category Reach", `Only ${p.category_count} category vs ${p.competitors_3mi} rivals within 3 miles`],
+    ];
+  }
+
+  function drawPhoneCard(ctx, p, x, isAfter, accent) {
+    const pw = 516;
+    const ph = 524;
+    const py = 114;
+
+    drawRoundedRect(ctx, x, py, pw, ph, 28);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fill();
+    ctx.strokeStyle = isAfter ? accent : "#323949";
+    ctx.lineWidth = isAfter ? 3 : 2;
+    ctx.stroke();
+
+    drawRoundedRect(ctx, x + 22, py + 20, isAfter ? 216 : 190, 30, 999);
+    ctx.fillStyle = isAfter ? "#ECFDF5" : "#FEF2F2";
+    ctx.fill();
+    ctx.fillStyle = isAfter ? "#047857" : "#B91C1C";
+    ctx.font = '700 13px "DM Sans", sans-serif';
+    ctx.fillText(isAfter ? `AFTER OPTIMIZATION (${p.projected_score}/100)` : `CURRENT LIVE (${p.health_score}/100)`, x + 35, py + 40);
+
+    ctx.fillStyle = "#14161A";
+    ctx.font = '800 21px "DM Sans", sans-serif';
+    ctx.fillText(fitText(ctx, p.name, pw - 48), x + 24, py + 86);
+
+    ctx.fillStyle = "#D97706";
+    ctx.font = '700 15px "DM Sans", sans-serif';
+    ctx.fillText(`${p.rating.toFixed(1)} ★★★★★`, x + 24, py + 112);
+    ctx.fillStyle = "#5B6472";
+    ctx.font = '500 14px "DM Sans", sans-serif';
+    const catRaw = isAfter
+      ? `(${p.reviews} reviews) · ${p.primary_category}${p.suggested_categories?.[0] ? ` + ${p.suggested_categories[0]}` : ""}`
+      : `(${p.reviews} reviews) · ${p.primary_category} (${p.category_count} cat)`;
+    ctx.fillText(fitText(ctx, catRaw, pw - 156), x + 130, py + 112);
+
+    const actions = isAfter
+      ? [["Call", true], ["Directions", true], ["Book Now", true], ["Services", true]]
+      : [["Call", true], ["Directions", true], [p.website_kind === "broken" ? "Web (404)" : "No Web", false], ["Services", false]];
+    actions.forEach(([lbl, ok], idx) => {
+      const bx = x + 24 + idx * 118;
+      const by = py + 132;
+      drawRoundedRect(ctx, bx, by, 110, 34, 999);
+      ctx.fillStyle = ok ? (isAfter && idx === 2 ? accent : "#EEF2FF") : "#FEF2F2";
+      ctx.fill();
+      ctx.fillStyle = ok ? (isAfter && idx === 2 ? "#FFFFFF" : "#1D4ED8") : "#B91C1C";
+      ctx.font = '700 12.5px "DM Sans", sans-serif';
+      ctx.fillText(lbl, bx + 16, by + 22);
+    });
+
+    buildPhoneRows(p, isAfter).forEach(([head, desc], i) => {
+      const ry = py + 186 + i * 62;
+      drawRoundedRect(ctx, x + 22, ry, pw - 44, 52, 10);
+      ctx.fillStyle = isAfter ? "#F8FAFC" : "#FAFAFA";
+      ctx.fill();
+      ctx.strokeStyle = isAfter ? "#D1FAE5" : "#F3D4D4";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(x + 40, ry + 26, 5.5, 0, Math.PI * 2);
+      ctx.fillStyle = isAfter ? "#059669" : "#DC2626";
+      ctx.fill();
+
+      ctx.fillStyle = "#14161A";
+      ctx.font = '700 13.5px "DM Sans", sans-serif';
+      ctx.fillText(head, x + 56, ry + 22);
+
+      ctx.fillStyle = "#4B515E";
+      ctx.font = '500 12px "DM Sans", sans-serif';
+      ctx.fillText(fitText(ctx, desc, pw - 110), x + 56, ry + 40);
+    });
+  }
+
+  function drawMockupCanvas(canvas, p, brand) {
+    const W = 1200;
+    const H = 720;
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext("2d");
+    const accent = brand.accentColor || "#D44418";
+
+    ctx.fillStyle = "#12151B";
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = '800 30px "DM Sans", -apple-system, sans-serif';
+    ctx.fillText(fitText(ctx, p.name, W - 340), 48, 58);
+
+    ctx.fillStyle = "#9BA3B4";
+    ctx.font = '500 17px "DM Sans", -apple-system, sans-serif';
+    ctx.fillText(
+      fitText(ctx, `Google Business Profile Visual Simulation  ·  ${p.neighborhood}, ${p.city}  ·  ${p.rating.toFixed(1)}★ (${p.reviews} reviews)`, W - 340),
+      48,
+      88
+    );
+
+    drawRoundedRect(ctx, W - 270, 28, 222, 58, 12);
+    ctx.fillStyle = "#1B202A";
+    ctx.fill();
+    ctx.strokeStyle = "#2E3545";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    ctx.fillStyle = "#9BA3B4";
+    ctx.font = '600 12px "DM Sans", sans-serif';
+    ctx.fillText("GBP HEALTH SCORE", W - 250, 48);
+    ctx.fillStyle = "#F87171";
+    ctx.font = '700 22px "IBM Plex Mono", monospace';
+    ctx.fillText(`${p.health_score}`, W - 250, 74);
+    ctx.fillStyle = "#9BA3B4";
+    ctx.fillText("→", W - 208, 74);
+    ctx.fillStyle = "#34D399";
+    ctx.fillText(`${p.projected_score}/100`, W - 178, 74);
+
+    drawPhoneCard(ctx, p, 48, false, accent);
+    drawPhoneCard(ctx, p, W - 48 - 516, true, accent);
+
+    ctx.fillStyle = "#1B202A";
+    ctx.fillRect(0, H - 58, W, 58);
+    ctx.fillStyle = accent;
+    ctx.fillRect(0, H - 58, W, 3);
+
+    let footerX = 48;
+    if (brand.logoImg && brand.logoImg.complete && brand.logoImg.naturalWidth > 0) {
+      const lh = 28;
+      const lw = Math.min(110, (brand.logoImg.naturalWidth / brand.logoImg.naturalHeight) * lh);
+      ctx.drawImage(brand.logoImg, footerX, H - 43, lw, lh);
+      footerX += lw + 12;
+    }
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = '700 15px "DM Sans", sans-serif';
+    ctx.fillText(`Prepared by ${brand.agencyName}  ·  ${brand.senderName}`, footerX, H - 24);
+
+    ctx.fillStyle = "#9BA3B4";
+    ctx.font = '500 13.5px "IBM Plex Mono", monospace';
+    const rightTxt = `Modeled Lead Recovery: ~${p.modeled_missed_leads_mo} leads/mo (${fmtUsd(p.modeled_monthly_leak_usd)}/mo est.)`;
+    ctx.fillText(rightTxt, W - 48 - ctx.measureText(rightTxt).width, H - 24);
+  }
+
+  function makeQrSvgDataUri(targetUrl) {
+    if (typeof window.qrcode !== "function") return "";
+    const qr = window.qrcode(0, "M");
+    qr.addData(targetUrl);
+    qr.make();
+    const svgTag = qr.createSvgTag({ cellSize: 5, margin: 3, scalable: true });
+    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgTag);
+  }
+
+  function openHtmlDocument(html, onBlocked) {
+    const win = window.open("", "_blank");
+    if (!win) {
+      if (onBlocked) onBlocked();
+      return;
+    }
+    win.document.open();
+    win.document.write(html);
+    win.document.close();
+  }
+
+  function openProposalPdf(p, brand, onBlocked) {
+    const accent = brand.accentColor || "#D44418";
+    const retainer = fmtUsd(brand.retainerUsd);
+    const logoHtml = brand.logoDataUrl
+      ? `<img src="${brand.logoDataUrl}" alt="${esc(brand.agencyName)}" style="height:26px;max-width:140px;object-fit:contain;margin-bottom:4px;display:block">`
+      : "";
+    const gapsHtml = (p.gaps || []).slice(0, 5).map((g) => `
+      <tr>
+        <td><strong>${esc(g.title)}</strong><div class="sub">${esc(g.detail)}</div></td>
+        <td class="num"><span class="sev sev-${esc(g.severity)}">${esc(g.severity.toUpperCase())}</span></td>
+        <td class="num mono">+${g.impact_pts} pts</td>
+      </tr>
+    `).join("");
+    const sampleRevHtml = p.sample_low_review ? `
+      <div class="quote-box">
+        <div class="quote-meta">Recent Unreplied ${p.sample_low_review.stars}★ Review · ${esc(p.sample_low_review.author)} (${esc(p.sample_low_review.when)})</div>
+        <p>"${esc(p.sample_low_review.text)}"</p>
+      </div>
+    ` : "";
+
+    const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8" />
+<title>Google Maps Growth Proposal — ${esc(p.name)} | ${esc(brand.agencyName)}</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<style>
+@page{size:letter portrait;margin:12mm}*{box-sizing:border-box}
+body{margin:0;font-family:"DM Sans",-apple-system,sans-serif;color:#14161A;background:#EFECE6;font-size:13px;line-height:1.48}
+.bar{max-width:820px;margin:16px auto;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;background:#14161A;color:#FFF;border-radius:10px}
+.bar button{padding:8px 16px;border:0;border-radius:8px;background:${accent};color:#FFF;font-weight:700;cursor:pointer;font-family:inherit}
+.page{max-width:820px;margin:0 auto 20px;background:#FFF;padding:34px 38px;border-radius:12px;border:1px solid #DFDCD4}
+.p-head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid ${accent};padding-bottom:14px;margin-bottom:20px}
+.agency{font-weight:800;font-size:15px;color:${accent}}
+h1{margin:4px 0;font-size:23px;font-weight:800;letter-spacing:-0.025em}
+.meta{color:#525866;font-size:12.5px}
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px}
+.kpi{padding:12px;border-radius:10px;background:#F7F6F2;border:1px solid #E2DFD6}
+.kpi span{display:block;font-size:11px;color:#5B6270;font-weight:600}
+.kpi strong{display:block;font-size:18px;margin-top:2px;font-family:"IBM Plex Mono",monospace}
+h2{font-size:14.5px;font-weight:800;margin:18px 0 8px}
+table{width:100%;border-collapse:collapse;font-size:12.2px}
+th{text-align:left;padding:8px;background:#F7F6F2;border-bottom:1px solid #DCD9D0;font-size:11px;text-transform:uppercase;color:#5B6270}
+td{padding:9px 8px;border-bottom:1px solid #ECEAE3;vertical-align:top}
+.num{text-align:right;white-space:nowrap}.mono{font-family:"IBM Plex Mono",monospace;font-weight:600}
+.sub{color:#525866;font-size:11.5px;margin-top:2px}
+.sev{display:inline-block;padding:2px 7px;border-radius:5px;font-size:10px;font-weight:700}
+.sev-critical{background:#FEF2F2;color:#B91C1C;border:1px solid #FECACA}
+.sev-high{background:#FFFBEB;color:#B45309;border:1px solid #FDE68A}
+.sev-medium{background:#F3F4F6;color:#374151;border:1px solid #E5E7EB}
+.quote-box{margin-top:14px;padding:12px 14px;border-radius:10px;background:#FEF2F2;border:1px solid #FECACA}
+.quote-meta{font-size:11px;font-weight:700;color:#B91C1C;margin-bottom:4px}
+.quote-box p{margin:0;font-style:italic;font-size:12.5px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px}
+.step{padding:13px;border-radius:10px;border:1px solid #E2DFD6;background:#F7F6F2}
+.step strong{display:block;margin-bottom:4px;color:${accent}}
+.invest{margin-top:18px;padding:18px 20px;border-radius:12px;background:#14161A;color:#FFF;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.invest h3{margin:0 0 4px;font-size:16px}.invest p{margin:0;font-size:12px;color:#CBD5E1;max-width:440px}
+.invest-price{text-align:right}.invest-price strong{display:block;font-size:24px;font-family:"IBM Plex Mono",monospace}.invest-price span{font-size:11.5px;color:#CBD5E1}
+.foot{margin-top:18px;padding-top:10px;border-top:1px solid #E2DFD6;display:flex;justify-content:space-between;font-size:11px;color:#68707E}
+.page-break{break-before:page}
+@media print{body{background:#FFF}.bar{display:none}.page{max-width:none;margin:0;padding:0;border:0;border-radius:0}}
+</style></head><body>
+<div class="bar"><span>2-Page White-Label Proposal · Branded for ${esc(brand.agencyName)}</span><button onclick="window.print()">Print / Save 2-Page PDF</button></div>
+<article class="page">
+  <header class="p-head">
+    <div>${logoHtml}<div class="agency">${esc(brand.agencyName)}</div><h1>Google Maps Growth Audit: ${esc(p.name)}</h1><div class="meta">${esc(p.neighborhood)}, ${esc(p.city)} · ${esc(p.niche)} · ${p.rating.toFixed(1)}★ (${p.reviews} reviews)</div></div>
+    <div style="text-align:right"><div class="meta">Prepared by <strong>${esc(brand.senderName)}</strong></div><div class="meta">${new Date().toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })}</div></div>
+  </header>
+  <div class="kpi-row">
+    <div class="kpi"><span>Current GBP Health</span><strong style="color:#B91C1C">${p.health_score}/100</strong></div>
+    <div class="kpi"><span>Target Score (30 Days)</span><strong style="color:#047857">${p.projected_score}/100</strong></div>
+    <div class="kpi"><span>Local Rivals (3 mi)</span><strong>${p.competitors_3mi}</strong></div>
+    <div class="kpi"><span>Modeled Monthly Leak</span><strong>${fmtUsd(p.modeled_monthly_leak_usd)}/mo</strong></div>
+  </div>
+  <h2>Verifiable Profile Gaps Blocking High-Intent Calls</h2>
+  <table><thead><tr><th>Audit Finding</th><th class="num">Priority</th><th class="num">Score Lift</th></tr></thead><tbody>${gapsHtml}</tbody></table>
+  ${sampleRevHtml}
+  <footer class="foot"><span>${esc(brand.agencyName)} · Confidential Local Visibility Audit</span><span>Page 1 of 2</span></footer>
+</article>
+<article class="page page-break">
+  <header class="p-head"><div>${logoHtml}<div class="agency">${esc(brand.agencyName)}</div><h1>Execution Roadmap &amp; Retainer Scope</h1><div class="meta">Zero password sharing required — executed via official Google Business Profile Manager access.</div></div></header>
+  <h2>3-Phase Local Pack Recovery Plan</h2>
+  <div class="steps">
+    <div class="step"><strong>Days 1–3 · Lock &amp; Fix</strong>Verify ownership, repair broken booking links with UTM tracking, and configure all revenue categories.</div>
+    <div class="step"><strong>Days 4–7 · Convert Traffic</strong>Publish structured ${esc(p.niche)} services menu, 750-char ${esc(p.neighborhood)} SEO description, Q&amp;A, and diplomatic low-star review replies.</div>
+    <div class="step"><strong>Monthly · Compound Rank</strong>Weekly Google Posts, 24h review response, A6 QR review standee deployment, and monthly Calls/Directions ROI report.</div>
+  </div>
+  <h2>Projected ROI Math (Illustrative Model)</h2>
+  <table><thead><tr><th>Metric</th><th class="num">Conservative</th><th class="num">Base Case</th></tr></thead><tbody>
+    <tr><td>Average New ${esc(p.niche)} Customer Value</td><td class="num mono">${fmtUsd(p.customer_ltv_usd)}</td><td class="num mono">${fmtUsd(p.customer_ltv_usd)}</td></tr>
+    <tr><td>Recovered Monthly Customers from Google Maps</td><td class="num mono">2 / mo</td><td class="num mono">${Math.max(3, Math.round(p.modeled_missed_leads_mo * 0.45))} / mo</td></tr>
+    <tr><td><strong>Estimated Monthly Revenue Added</strong></td><td class="num mono"><strong>${fmtUsd(p.customer_ltv_usd * 2)}/mo</strong></td><td class="num mono"><strong>${fmtUsd(p.modeled_monthly_leak_usd)}/mo</strong></td></tr>
+  </tbody></table>
+  <div class="invest">
+    <div><h3>Local Pack Growth &amp; Reputation Retainer</h3><p>Full overhaul in Week 1 + ongoing weekly review management, Google Posts, spam defense against ${esc(p.top_competitor || "local competitors")}, and monthly ROI reporting. Month-to-month.</p></div>
+    <div class="invest-price"><strong>${retainer}</strong><span>per month · cancel anytime</span></div>
+  </div>
+  <footer class="foot"><span>Prepared exclusively for ${esc(p.name)} by ${esc(brand.senderName)} (${esc(brand.agencyName)})</span><span>Page 2 of 2</span></footer>
+</article></body></html>`;
+    openHtmlDocument(html, onBlocked);
+  }
+
+  function openQrStand(p, brand, onBlocked) {
+    const accent = brand.accentColor || "#D44418";
+    const targetUrl = p.place_id
+      ? `https://search.google.com/local/writereview?placeid=${encodeURIComponent(p.place_id)}`
+      : p.maps_url;
+    const qrUri = makeQrSvgDataUri(targetUrl);
+    const logoHtml = brand.logoDataUrl
+      ? `<img src="${brand.logoDataUrl}" alt="${esc(brand.agencyName)}" style="height:20px;max-width:120px;object-fit:contain;vertical-align:middle;margin-right:6px">`
+      : "";
+    const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>QR Review Stand — ${esc(p.name)}</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}body{margin:0;padding:24px;background:#F6F5F1;font-family:"DM Sans",sans-serif;display:flex;flex-direction:column;align-items:center}
+.bar{width:105mm;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-size:13px}
+.bar button{padding:8px 14px;border:0;border-radius:8px;background:${accent};color:#FFF;font-weight:700;cursor:pointer}
+.card{width:105mm;min-height:148mm;background:#14161A;color:#FFF;border-radius:16px;padding:28px 24px;text-align:center;display:flex;flex-direction:column;justify-content:space-between}
+.qr{background:#FFF;padding:12px;border-radius:14px;display:inline-block;margin:12px auto}
+@media print{body{background:#FFF;padding:0}.bar{display:none}.card{border-radius:0}}</style></head><body>
+<div class="bar"><span>A6 Vector QR Standee (100% Offline SVG)</span><button onclick="window.print()">Print / Save PDF</button></div>
+<div class="card">
+  <div><div style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:${accent};font-weight:700">Google Review</div>
+  <div style="font-size:23px;font-weight:800;margin:8px 0 4px">${esc(p.name)}</div>
+  <div style="font-size:12px;color:#9BA3B4">${esc(p.neighborhood)}, ${esc(p.city)}</div></div>
+  <div><div style="font-size:24px;letter-spacing:4px;color:#F59E0B;margin-bottom:8px">★★★★★</div>
+  <div style="font-size:15px;font-weight:700;margin-bottom:10px">Loved your visit today?<br>Scan to share a 15-second Google review.</div>
+  <div class="qr"><img src="${qrUri}" alt="Google Review Vector QR Code" width="196" height="196"></div></div>
+  <div style="font-size:11px;color:#9BA3B4;border-top:1px solid #2A303D;padding-top:12px">${logoHtml}Designed by ${esc(brand.agencyName)}</div>
+</div></body></html>`;
+    openHtmlDocument(html, onBlocked);
+  }
+
+  function buildOutreachCopy(p, brand) {
+    const topGap = p.gaps[0]?.title || "key Google Maps visibility gaps";
+    const secondGap = p.gaps[1]?.title || "unoptimized service categories";
+    const email = [
+      `Subject: Quick visual mockup for ${p.name}'s Google Maps profile`,
+      "",
+      `Hi ${p.name} team,`,
+      "",
+      `I was reviewing top ${p.niche.toLowerCase()} listings in ${p.neighborhood} and noticed your ${p.rating.toFixed(1)}-star reputation (${p.reviews} reviews) is strong, but two technical issues on Google Maps are costing you local calls right now:`,
+      `- ${topGap}`,
+      `- ${secondGap}`,
+      "",
+      `Rather than sending a generic pitch, I built a 1-image side-by-side Before/After mockup and a 2-page action audit specifically for ${p.name}.`,
+      "",
+      `Mind if I send the mockup over? No strings attached.`,
+      "",
+      `Best,`,
+      `${brand.senderName}`,
+      `${brand.agencyName}`,
+    ].join("\n");
+    const dm = `Hey! Noticed ${p.name} in ${p.neighborhood} has ${p.rating.toFixed(1)}★ (${p.reviews} reviews) but ${topGap.toLowerCase()} on Google Maps. Put together a quick Before/After phone mockup showing how it'd look fixed — mind if I drop it here?`;
+    return { email, dm };
+  }
+
+  window.MapPitchRenderers = {
+    drawMockupCanvas,
+    openProposalPdf,
+    openQrStand,
+    buildOutreachCopy,
+    makeQrSvgDataUri,
+  };
+})();
