@@ -31,7 +31,8 @@
         <span>MapPitch</span>
       </a>
       <nav class="main-nav" aria-label="Primary">
-        <a href="#studio">Live Demo</a>
+        <a href="#studio">Live Studio</a>
+        <a href="#compare">Why MapPitch</a>
         <a href="#roi">Agency ROI</a>
         <a href="#pricing">Pricing</a>
       </nav>
@@ -143,6 +144,27 @@
           </div>
         </form>
 
+        <form class="live-scanner-bar" id="liveScannerForm" aria-label="Scan any real city worldwide">
+          <label class="wl-field">
+            <span>Scan Any City Live (Worldwide)</span>
+            <input type="text" id="scanCityInput" value="Austin, TX" placeholder="e.g. Miami FL, London UK, Sydney AU, Singapore" required />
+          </label>
+          <label class="wl-field">
+            <span>High-Ticket Niche</span>
+            <select id="scanNicheSelect">
+              <option value="dental">Dental Clinics ($850 avg patient)</option>
+              <option value="medspa">Medspas &amp; Aesthetics ($650 avg client)</option>
+              <option value="law">Law Firms ($3,500 avg case)</option>
+              <option value="chiropractic">Chiropractic &amp; Physio ($700 avg patient)</option>
+              <option value="auto">Auto Repair &amp; Detailing ($550 avg ticket)</option>
+              <option value="cafe">Cafes &amp; Coffee Shops</option>
+              <option value="restaurant">Restaurants</option>
+            </select>
+          </label>
+          <button type="submit" class="btn btn-primary btn-md" id="btnRunLiveScan">Scan Live City</button>
+          <button type="button" class="btn btn-ghost btn-md" id="btnResetDemo">Reset Demo</button>
+        </form>
+
         <div class="studio-toolbar">
           <div class="filter-pills" role="group" aria-label="Filter prospects by GBP gap">
             <button type="button" class="pill active" data-filter="all">All Prospects</button>
@@ -176,6 +198,84 @@
           </div>
 
           <section class="dossier-panel" id="dossierPanel" aria-live="polite" aria-label="Selected prospect closing dossier"></section>
+        </div>
+      </div>
+    </section>
+
+    <section class="compare-section" id="compare" aria-labelledby="compare-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 id="compare-heading">Built to close retainers before BrightLocal or Local Viking even start</h2>
+            <p class="section-sub">Traditional GBP platforms track rankings after you win the client. MapPitch automates the pre-sales audit, visual proof, and 15-minute Week-1 fulfillment.</p>
+          </div>
+        </div>
+        <div class="table-panel">
+          <div tabindex="0" role="region" aria-labelledby="compare-table-caption" class="table-wrapper">
+            <table class="compare-table">
+              <caption id="compare-table-caption" class="sr-only">Feature and pricing comparison between MapPitch, BrightLocal, Local Viking, and manual agency prospecting</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Agency Capability</th>
+                  <th scope="col">MapPitch</th>
+                  <th scope="col">BrightLocal</th>
+                  <th scope="col">Local Viking</th>
+                  <th scope="col">Manual In-House</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Live City Gap Discovery + EV Ranking</th>
+                  <td><span class="tag tag-ok">Included</span></td>
+                  <td>Manual per listing</td>
+                  <td>Post-close only</td>
+                  <td>4–6 hrs / city</td>
+                </tr>
+                <tr>
+                  <th scope="row">Retina Dual-iPhone Before/After PNG</th>
+                  <td><span class="tag tag-ok">1-Click (1600×960)</span></td>
+                  <td>Not included</td>
+                  <td>Not included</td>
+                  <td>45 min in Figma</td>
+                </tr>
+                <tr>
+                  <th scope="row">2-Page Branded Consultancy PDF Proposal</th>
+                  <td><span class="tag tag-ok">1-Click White-Label</span></td>
+                  <td>Technical SEO report</td>
+                  <td>Grid report only</td>
+                  <td>1–2 hrs / lead</td>
+                </tr>
+                <tr>
+                  <th scope="row">Standalone Client Audit Microsite (.html)</th>
+                  <td><span class="tag tag-ok">1-Click Export</span></td>
+                  <td>Not included</td>
+                  <td>Not included</td>
+                  <td>Custom web dev</td>
+                </tr>
+                <tr>
+                  <th scope="row">Instantly / Smartlead Personalized CSV</th>
+                  <td><span class="tag tag-ok">1-Click Export</span></td>
+                  <td>Not included</td>
+                  <td>Not included</td>
+                  <td>Manual spreadsheet</td>
+                </tr>
+                <tr>
+                  <th scope="row">Week-1 Fulfillment Pack (SEO, Q&amp;A, Replies, QR)</th>
+                  <td><span class="tag tag-ok">1-Click Copy + SVG QR</span></td>
+                  <td>Partial (paid add-on)</td>
+                  <td>Posting only</td>
+                  <td>3–4 hrs / client</td>
+                </tr>
+                <tr>
+                  <th scope="row">Cost</th>
+                  <td class="mono"><strong>$950 once / $149/mo</strong></td>
+                  <td class="mono">$41–$261/mo</td>
+                  <td class="mono">$99–$200/mo</td>
+                  <td class="mono">$2,500+/mo VA</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </section>
@@ -353,6 +453,8 @@
   <script src="./vendor/qrcode.min.js"></script>
   <script src="./config.js"></script>
   <script src="./auditor.js"></script>
+  <script src="./scanner.js"></script>
+  <script src="./fulfillment.js"></script>
   <script src="./renderers.js"></script>
   <script src="./app.js"></script>
 </body>
