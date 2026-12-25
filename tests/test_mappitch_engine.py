@@ -12,15 +12,16 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BASE_DIR / "engine"))
 
+import auditor  # noqa: E402
 import mappitch_engine as mp  # noqa: E402
 
 
 class TestMapPitchEngine(unittest.TestCase):
     def test_ssrf_guard_blocks_private_and_loopback(self) -> None:
-        self.assertFalse(mp.is_safe_public_url("http://127.0.0.1:8787/api"))
-        self.assertFalse(mp.is_safe_public_url("http://localhost/admin"))
-        self.assertFalse(mp.is_safe_public_url("http://169.254.169.254/latest/meta-data/"))
-        self.assertFalse(mp.is_safe_public_url("file:///etc/passwd"))
+        self.assertFalse(auditor.is_safe_public_url("http://127.0.0.1:8787/api"))
+        self.assertFalse(auditor.is_safe_public_url("http://localhost/admin"))
+        self.assertFalse(auditor.is_safe_public_url("http://169.254.169.254/latest/meta-data/"))
+        self.assertFalse(auditor.is_safe_public_url("file:///etc/passwd"))
 
     def test_audit_business_scores_unclaimed_broken_clinic_as_tier_s(self) -> None:
         res = mp.audit_business(
@@ -78,6 +79,35 @@ class TestMapPitchEngine(unittest.TestCase):
             self.assertFalse(data["is_illustrative_demo"])
             self.assertTrue((out_dir / "index.html").exists())
             self.assertTrue((out_dir / "app.js").exists())
+
+    def test_gosom_and_outscraper_csv_adapters_plus_instantly_export(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            td_path = Path(td)
+            # Authentic gosom/google-maps-scraper + Outscraper mixed columns
+            gosom_csv = td_path / "gosom_export.csv"
+            gosom_csv.write_text(
+                "place_id,name,category,categories,city,state,phone,web_site,emails,rating,reviews_count,owner_status,reviews_per_score_1,reviews_per_score_2,photos_count\n"
+                "ChIJGosom01,Dallas Peak Dental,Dentist,\"Dentist, Cosmetic Dentist\",Dallas,TX,(214) 555-0199,,\"info@dallaspeak.com, front@dallaspeak.com\",4.6,120,Unclaimed,2,1,5\n",
+                encoding="utf-8",
+            )
+            out_dir = td_path / "out_portal"
+            inst_csv = td_path / "instantly.csv"
+            summary = mp.build_white_label_portal(
+                out_dir=out_dir,
+                agency_name="LoneStar Local",
+                retainer_usd=1800,
+                input_path=gosom_csv,
+                export_outreach_csv=inst_csv,
+            )
+            self.assertEqual(summary["total"], 1)
+            self.assertEqual(summary["unclaimed"], 1)
+            data = json.loads((out_dir / "data.json").read_text(encoding="utf-8"))
+            p = data["prospects"][0]
+            self.assertEqual(p["email"], "info@dallaspeak.com")
+            self.assertEqual(p["city"], "Dallas, TX")
+            self.assertEqual(p["unreplied_low_star"], 3)
+            self.assertTrue(inst_csv.exists())
+            self.assertIn("Dallas Peak Dental", inst_csv.read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

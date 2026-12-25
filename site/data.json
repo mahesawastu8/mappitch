@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-25 18:56 UTC",
+  "generated_at": "2026-12-25 19:06 UTC",
   "is_illustrative_demo": true,
   "brand": {
     "agency_name": "Apex Local Digital",
-    "accent_color": "#D9481E",
+    "accent_color": "#D44418",
     "retainer_usd": 1500,
     "sender_name": "Alex Morgan",
     "sender_email": "alex@apexlocal.co",
@@ -66,42 +66,42 @@
           "code": "unclaimed",
           "severity": "critical",
           "title": "Unclaimed Google Business Profile",
-          "detail": "Profile is not owner-verified. Competitors or random users can edit hours/phone, and owner cannot reply to reviews.",
+          "detail": "Not owner-verified. Anyone can suggest edits to hours/phone, and owner cannot reply to reviews.",
           "impact_pts": 20
         },
         {
           "code": "broken_web",
           "severity": "critical",
           "title": "Broken Website Link (HTTP 404)",
-          "detail": "Prospects clicking the Website button on Google Maps hit a dead or error page and immediately call the next listing.",
+          "detail": "Prospects clicking Website on Google Maps hit a dead page and call the next listing.",
           "impact_pts": 15
         },
         {
           "code": "unreplied_low",
           "severity": "critical",
           "title": "4 Unreplied 1-3 Star Reviews Visible",
-          "detail": "Prospects sort by 'Lowest' reviews first. Unanswered negative complaints directly suppress call and direction click-through.",
+          "detail": "Unanswered negative reviews at the top of the Lowest filter suppress call click-through.",
           "impact_pts": 12
         },
         {
           "code": "single_cat",
           "severity": "high",
           "title": "Only 1 Primary Category (Missing Secondary Keywords)",
-          "detail": "Profile competes on a single broad label while top-3 Map Pack rivals capture 4-6 high-intent secondary searches.",
+          "detail": "Top-3 Map Pack rivals capture 4-6 high-intent secondary service searches.",
           "impact_pts": 11
         },
         {
           "code": "no_services",
           "severity": "high",
           "title": "Services & Pricing Tab Empty",
-          "detail": "High-intent mobile searchers skip listings without structured services listed in Google Maps.",
+          "detail": "Mobile searchers skip listings without structured services listed in Google Maps.",
           "impact_pts": 10
         },
         {
           "code": "weak_desc",
           "severity": "medium",
-          "title": "Empty or Thin Business Description",
-          "detail": "Under-utilizing the 750-character local SEO description field hurts relevance signals for neighborhood + service searches.",
+          "title": "Empty Business Description",
+          "detail": "Under-utilizing the 750-character description weakens neighborhood + service relevance.",
           "impact_pts": 12
         },
         {
@@ -164,42 +164,42 @@
           "code": "unclaimed",
           "severity": "critical",
           "title": "Unclaimed Google Business Profile",
-          "detail": "Profile is not owner-verified. Competitors or random users can edit hours/phone, and owner cannot reply to reviews.",
+          "detail": "Not owner-verified. Anyone can suggest edits to hours/phone, and owner cannot reply to reviews.",
           "impact_pts": 20
         },
         {
           "code": "no_web",
           "severity": "high",
           "title": "Missing Website / Booking URL",
-          "detail": "No clickable website or booking link configured on Google Business Profile.",
+          "detail": "No clickable website or booking URL configured on Google Business Profile.",
           "impact_pts": 15
         },
         {
           "code": "single_cat",
           "severity": "high",
           "title": "Only 1 Primary Category (Missing Secondary Keywords)",
-          "detail": "Profile competes on a single broad label while top-3 Map Pack rivals capture 4-6 high-intent secondary searches.",
+          "detail": "Top-3 Map Pack rivals capture 4-6 high-intent secondary service searches.",
           "impact_pts": 11
         },
         {
           "code": "no_services",
           "severity": "high",
           "title": "Services & Pricing Tab Empty",
-          "detail": "High-intent mobile searchers skip listings without structured services listed in Google Maps.",
+          "detail": "Mobile searchers skip listings without structured services listed in Google Maps.",
           "impact_pts": 10
         },
         {
           "code": "unreplied_low",
           "severity": "high",
           "title": "2 Unreplied 1-3 Star Reviews Visible",
-          "detail": "Prospects sort by 'Lowest' reviews first. Unanswered negative complaints directly suppress call and direction click-through.",
+          "detail": "Unanswered negative reviews at the top of the Lowest filter suppress call click-through.",
           "impact_pts": 8
         },
         {
           "code": "weak_desc",
           "severity": "medium",
-          "title": "Empty or Thin Business Description",
-          "detail": "Under-utilizing the 750-character local SEO description field hurts relevance signals for neighborhood + service searches.",
+          "title": "Empty Business Description",
+          "detail": "Under-utilizing the 750-character description weakens neighborhood + service relevance.",
           "impact_pts": 12
         },
         {
@@ -262,42 +262,42 @@
           "code": "unclaimed",
           "severity": "critical",
           "title": "Unclaimed Google Business Profile",
-          "detail": "Profile is not owner-verified. Competitors or random users can edit hours/phone, and owner cannot reply to reviews.",
+          "detail": "Not owner-verified. Anyone can suggest edits to hours/phone, and owner cannot reply to reviews.",
           "impact_pts": 20
         },
         {
           "code": "unreplied_low",
           "severity": "critical",
           "title": "3 Unreplied 1-3 Star Reviews Visible",
-          "detail": "Prospects sort by 'Lowest' reviews first. Unanswered negative complaints directly suppress call and direction click-through.",
+          "detail": "Unanswered negative reviews at the top of the Lowest filter suppress call click-through.",
           "impact_pts": 10
         },
         {
           "code": "single_cat",
           "severity": "high",
           "title": "Only 1 Primary Category (Missing Secondary Keywords)",
-          "detail": "Profile competes on a single broad label while top-3 Map Pack rivals capture 4-6 high-intent secondary searches.",
+          "detail": "Top-3 Map Pack rivals capture 4-6 high-intent secondary service searches.",
           "impact_pts": 11
         },
         {
           "code": "no_services",
           "severity": "high",
           "title": "Services & Pricing Tab Empty",
-          "detail": "High-intent mobile searchers skip listings without structured services listed in Google Maps.",
+          "detail": "Mobile searchers skip listings without structured services listed in Google Maps.",
           "impact_pts": 10
         },
         {
           "code": "social_web",
           "severity": "medium",
           "title": "Website links to social page instead of booking site",
-          "detail": "High-intent searchers drop off when forced into a social feed instead of a direct booking/service page.",
+          "detail": "High-intent searchers drop off when sent to a social feed instead of a booking page.",
           "impact_pts": 8
         },
         {
           "code": "weak_desc",
           "severity": "medium",
-          "title": "Short Business Description (85/750 chars)",
-          "detail": "Under-utilizing the 750-character local SEO description field hurts relevance signals for neighborhood + service searches.",
+          "title": "Short Description (85/750 chars)",
+          "detail": "Under-utilizing the 750-character description weakens neighborhood + service relevance.",
           "impact_pts": 8
         }
       ],
@@ -353,35 +353,35 @@
           "code": "unclaimed",
           "severity": "critical",
           "title": "Unclaimed Google Business Profile",
-          "detail": "Profile is not owner-verified. Competitors or random users can edit hours/phone, and owner cannot reply to reviews.",
+          "detail": "Not owner-verified. Anyone can suggest edits to hours/phone, and owner cannot reply to reviews.",
           "impact_pts": 20
         },
         {
           "code": "unreplied_low",
           "severity": "critical",
           "title": "4 Unreplied 1-3 Star Reviews Visible",
-          "detail": "Prospects sort by 'Lowest' reviews first. Unanswered negative complaints directly suppress call and direction click-through.",
+          "detail": "Unanswered negative reviews at the top of the Lowest filter suppress call click-through.",
           "impact_pts": 12
         },
         {
           "code": "single_cat",
           "severity": "high",
           "title": "Only 1 Primary Category (Missing Secondary Keywords)",
-          "detail": "Profile competes on a single broad label while top-3 Map Pack rivals capture 4-6 high-intent secondary searches.",
+          "detail": "Top-3 Map Pack rivals capture 4-6 high-intent secondary service searches.",
           "impact_pts": 11
         },
         {
           "code": "no_services",
           "severity": "high",
           "title": "Services & Pricing Tab Empty",
-          "detail": "High-intent mobile searchers skip listings without structured services listed in Google Maps.",
+          "detail": "Mobile searchers skip listings without structured services listed in Google Maps.",
           "impact_pts": 10
         },
         {
           "code": "weak_desc",
           "severity": "medium",
-          "title": "Short Business Description (60/750 chars)",
-          "detail": "Under-utilizing the 750-character local SEO description field hurts relevance signals for neighborhood + service searches.",
+          "title": "Short Description (60/750 chars)",
+          "detail": "Under-utilizing the 750-character description weakens neighborhood + service relevance.",
           "impact_pts": 8
         },
         {
@@ -444,35 +444,35 @@
           "code": "unclaimed",
           "severity": "critical",
           "title": "Unclaimed Google Business Profile",
-          "detail": "Profile is not owner-verified. Competitors or random users can edit hours/phone, and owner cannot reply to reviews.",
+          "detail": "Not owner-verified. Anyone can suggest edits to hours/phone, and owner cannot reply to reviews.",
           "impact_pts": 20
         },
         {
           "code": "single_cat",
           "severity": "high",
           "title": "Only 1 Primary Category (Missing Secondary Keywords)",
-          "detail": "Profile competes on a single broad label while top-3 Map Pack rivals capture 4-6 high-intent secondary searches.",
+          "detail": "Top-3 Map Pack rivals capture 4-6 high-intent secondary service searches.",
           "impact_pts": 11
         },
         {
           "code": "no_services",
           "severity": "high",
           "title": "Services & Pricing Tab Empty",
-          "detail": "High-intent mobile searchers skip listings without structured services listed in Google Maps.",
+          "detail": "Mobile searchers skip listings without structured services listed in Google Maps.",
           "impact_pts": 10
         },
         {
           "code": "unreplied_low",
           "severity": "high",
           "title": "2 Unreplied 1-3 Star Reviews Visible",
-          "detail": "Prospects sort by 'Lowest' reviews first. Unanswered negative complaints directly suppress call and direction click-through.",
+          "detail": "Unanswered negative reviews at the top of the Lowest filter suppress call click-through.",
           "impact_pts": 8
         },
         {
           "code": "weak_desc",
           "severity": "medium",
-          "title": "Empty or Thin Business Description",
-          "detail": "Under-utilizing the 750-character local SEO description field hurts relevance signals for neighborhood + service searches.",
+          "title": "Empty Business Description",
+          "detail": "Under-utilizing the 750-character description weakens neighborhood + service relevance.",
           "impact_pts": 12
         }
       ],
@@ -528,35 +528,35 @@
           "code": "broken_web",
           "severity": "critical",
           "title": "Broken Website Link (HTTP 503)",
-          "detail": "Prospects clicking the Website button on Google Maps hit a dead or error page and immediately call the next listing.",
+          "detail": "Prospects clicking Website on Google Maps hit a dead page and call the next listing.",
           "impact_pts": 15
         },
         {
           "code": "unreplied_low",
           "severity": "critical",
           "title": "5 Unreplied 1-3 Star Reviews Visible",
-          "detail": "Prospects sort by 'Lowest' reviews first. Unanswered negative complaints directly suppress call and direction click-through.",
+          "detail": "Unanswered negative reviews at the top of the Lowest filter suppress call click-through.",
           "impact_pts": 12
         },
         {
           "code": "no_services",
           "severity": "high",
           "title": "Services & Pricing Tab Empty",
-          "detail": "High-intent mobile searchers skip listings without structured services listed in Google Maps.",
+          "detail": "Mobile searchers skip listings without structured services listed in Google Maps.",
           "impact_pts": 10
         },
         {
           "code": "weak_desc",
           "severity": "medium",
-          "title": "Short Business Description (140/750 chars)",
-          "detail": "Under-utilizing the 750-character local SEO description field hurts relevance signals for neighborhood + service searches.",
+          "title": "Short Description (140/750 chars)",
+          "detail": "Under-utilizing the 750-character description weakens neighborhood + service relevance.",
           "impact_pts": 8
         },
         {
           "code": "few_cats",
           "severity": "medium",
           "title": "Only 2 GBP categories configured",
-          "detail": "Missing high-margin secondary service categories limits Local Pack visibility for specific treatment/service queries.",
+          "detail": "Missing secondary service categories limits Local Pack visibility for high-ticket queries.",
           "impact_pts": 6
         }
       ],
@@ -612,35 +612,35 @@
           "code": "broken_web",
           "severity": "critical",
           "title": "Broken Website Link (HTTP 404)",
-          "detail": "Prospects clicking the Website button on Google Maps hit a dead or error page and immediately call the next listing.",
+          "detail": "Prospects clicking Website on Google Maps hit a dead page and call the next listing.",
           "impact_pts": 15
         },
         {
           "code": "single_cat",
           "severity": "high",
           "title": "Only 1 Primary Category (Missing Secondary Keywords)",
-          "detail": "Profile competes on a single broad label while top-3 Map Pack rivals capture 4-6 high-intent secondary searches.",
+          "detail": "Top-3 Map Pack rivals capture 4-6 high-intent secondary service searches.",
           "impact_pts": 11
         },
         {
           "code": "no_services",
           "severity": "high",
           "title": "Services & Pricing Tab Empty",
-          "detail": "High-intent mobile searchers skip listings without structured services listed in Google Maps.",
+          "detail": "Mobile searchers skip listings without structured services listed in Google Maps.",
           "impact_pts": 10
         },
         {
           "code": "unreplied_low",
           "severity": "high",
           "title": "1 Unreplied 1-3 Star Reviews Visible",
-          "detail": "Prospects sort by 'Lowest' reviews first. Unanswered negative complaints directly suppress call and direction click-through.",
+          "detail": "Unanswered negative reviews at the top of the Lowest filter suppress call click-through.",
           "impact_pts": 6
         },
         {
           "code": "weak_desc",
           "severity": "medium",
-          "title": "Short Business Description (95/750 chars)",
-          "detail": "Under-utilizing the 750-character local SEO description field hurts relevance signals for neighborhood + service searches.",
+          "title": "Short Description (95/750 chars)",
+          "detail": "Under-utilizing the 750-character description weakens neighborhood + service relevance.",
           "impact_pts": 8
         }
       ],
@@ -696,35 +696,35 @@
           "code": "unreplied_low",
           "severity": "critical",
           "title": "6 Unreplied 1-3 Star Reviews Visible",
-          "detail": "Prospects sort by 'Lowest' reviews first. Unanswered negative complaints directly suppress call and direction click-through.",
+          "detail": "Unanswered negative reviews at the top of the Lowest filter suppress call click-through.",
           "impact_pts": 12
         },
         {
           "code": "no_web",
           "severity": "high",
           "title": "Missing Website / Booking URL",
-          "detail": "No clickable website or booking link configured on Google Business Profile.",
+          "detail": "No clickable website or booking URL configured on Google Business Profile.",
           "impact_pts": 15
         },
         {
           "code": "single_cat",
           "severity": "high",
           "title": "Only 1 Primary Category (Missing Secondary Keywords)",
-          "detail": "Profile competes on a single broad label while top-3 Map Pack rivals capture 4-6 high-intent secondary searches.",
+          "detail": "Top-3 Map Pack rivals capture 4-6 high-intent secondary service searches.",
           "impact_pts": 11
         },
         {
           "code": "no_services",
           "severity": "high",
           "title": "Services & Pricing Tab Empty",
-          "detail": "High-intent mobile searchers skip listings without structured services listed in Google Maps.",
+          "detail": "Mobile searchers skip listings without structured services listed in Google Maps.",
           "impact_pts": 10
         },
         {
           "code": "weak_desc",
           "severity": "medium",
-          "title": "Short Business Description (120/750 chars)",
-          "detail": "Under-utilizing the 750-character local SEO description field hurts relevance signals for neighborhood + service searches.",
+          "title": "Short Description (120/750 chars)",
+          "detail": "Under-utilizing the 750-character description weakens neighborhood + service relevance.",
           "impact_pts": 8
         },
         {
@@ -786,28 +786,28 @@
           "code": "single_cat",
           "severity": "high",
           "title": "Only 1 Primary Category (Missing Secondary Keywords)",
-          "detail": "Profile competes on a single broad label while top-3 Map Pack rivals capture 4-6 high-intent secondary searches.",
+          "detail": "Top-3 Map Pack rivals capture 4-6 high-intent secondary service searches.",
           "impact_pts": 11
         },
         {
           "code": "no_services",
           "severity": "high",
           "title": "Services & Pricing Tab Empty",
-          "detail": "High-intent mobile searchers skip listings without structured services listed in Google Maps.",
+          "detail": "Mobile searchers skip listings without structured services listed in Google Maps.",
           "impact_pts": 10
         },
         {
           "code": "unreplied_low",
           "severity": "high",
           "title": "2 Unreplied 1-3 Star Reviews Visible",
-          "detail": "Prospects sort by 'Lowest' reviews first. Unanswered negative complaints directly suppress call and direction click-through.",
+          "detail": "Unanswered negative reviews at the top of the Lowest filter suppress call click-through.",
           "impact_pts": 8
         },
         {
           "code": "weak_desc",
           "severity": "medium",
-          "title": "Short Business Description (110/750 chars)",
-          "detail": "Under-utilizing the 750-character local SEO description field hurts relevance signals for neighborhood + service searches.",
+          "title": "Short Description (110/750 chars)",
+          "detail": "Under-utilizing the 750-character description weakens neighborhood + service relevance.",
           "impact_pts": 8
         }
       ],
@@ -862,21 +862,21 @@
           "code": "unreplied_low",
           "severity": "critical",
           "title": "3 Unreplied 1-3 Star Reviews Visible",
-          "detail": "Prospects sort by 'Lowest' reviews first. Unanswered negative complaints directly suppress call and direction click-through.",
+          "detail": "Unanswered negative reviews at the top of the Lowest filter suppress call click-through.",
           "impact_pts": 10
         },
         {
           "code": "no_services",
           "severity": "high",
           "title": "Services & Pricing Tab Empty",
-          "detail": "High-intent mobile searchers skip listings without structured services listed in Google Maps.",
+          "detail": "Mobile searchers skip listings without structured services listed in Google Maps.",
           "impact_pts": 10
         },
         {
           "code": "few_cats",
           "severity": "medium",
           "title": "Only 2 GBP categories configured",
-          "detail": "Missing high-margin secondary service categories limits Local Pack visibility for specific treatment/service queries.",
+          "detail": "Missing secondary service categories limits Local Pack visibility for high-ticket queries.",
           "impact_pts": 6
         }
       ],
