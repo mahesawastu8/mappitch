@@ -91,13 +91,8 @@
     const mapsUrl = lat && lon
       ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${name} ${cityLabel}`)}`
       : "";
-    // Deterministic review/rating indicators when live OSM directory lacks Google review count
-    const seed = Array.from(name).reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
-    const estReviews = 28 + (seed % 185);
-    const estRating = Number((4.2 + ((seed % 7) * 0.1)).toFixed(1));
     const missingWeb = !website;
     const missingHours = !hours;
-    const missingDesc = desc.length < 40;
 
     return {
       id: `osm-${el.type}-${el.id}`,
@@ -107,9 +102,9 @@
       niche: NICHE_LABELS[nicheKey] || "Local Business",
       primary_category: NICHE_LABELS[nicheKey] || "Local Business",
       suggested_categories: SUGGESTED_CATS[nicheKey] || [],
-      rating: estRating,
-      reviews: estReviews,
-      claimed: missingWeb && missingHours ? false : (missingDesc && !phone ? false : true),
+      rating: 0,
+      reviews: 0,
+      claimed: null,
       website,
       website_kind: missingWeb ? "none" : (/facebook|instagram|linktr\.ee/i.test(website) ? "social_only" : "healthy"),
       web_http_code: missingWeb ? 0 : 200,
@@ -119,11 +114,11 @@
       category_count: 1,
       description_len: desc.length,
       has_services_menu: Boolean(t["website:menu"] || t["contact:booking"]),
-      reply_rate_pct: missingWeb ? 8 : 22,
-      unreplied_low_star: missingWeb || missingHours ? 2 : 1,
+      reply_rate_pct: 0,
+      unreplied_low_star: 0,
       hours_days: missingHours ? 0 : 6,
-      photo_count: missingWeb ? 4 : 11,
-      competitors_3mi: 12 + (seed % 18),
+      photo_count: 0,
+      competitors_3mi: 0,
       data_source: "live_osm",
     };
   }
