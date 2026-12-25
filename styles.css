@@ -199,10 +199,12 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; 
 
 /* Responsive Table (per Modern Web Guidance) */
 .table-panel {
-  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
+  padding: 12px; overflow: hidden;
 }
 .table-wrapper {
   overflow: auto; max-inline-size: 100%; max-block-size: 760px; container-type: inline-size;
+  border-radius: 8px;
 }
 .prospect-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.85rem; }
 .prospect-table thead { position: sticky; inset-block-start: 0; z-index: 2; }
