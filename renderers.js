@@ -44,80 +44,142 @@
     ];
   }
 
-  function drawPhoneCard(ctx, p, x, isAfter, accent) {
-    const pw = 516;
-    const ph = 524;
-    const py = 114;
-
-    drawRoundedRect(ctx, x, py, pw, ph, 28);
-    ctx.fillStyle = "#FFFFFF";
-    ctx.fill();
-    ctx.strokeStyle = isAfter ? accent : "#323949";
-    ctx.lineWidth = isAfter ? 3 : 2;
+  function drawMiniMapBanner(ctx, x, y, w, h, isAfter, accent) {
+    ctx.save();
+    drawRoundedRect(ctx, x, y, w, h, 14);
+    ctx.clip();
+    ctx.fillStyle = isAfter ? "#EAF3EC" : "#EFECE6";
+    ctx.fillRect(x, y, w, h);
+    // Clean schematic street grid
+    ctx.strokeStyle = isAfter ? "#FFFFFF" : "#FAF9F5";
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.moveTo(x - 10, y + 34); ctx.lineTo(x + w + 10, y + 48);
+    ctx.moveTo(x + 90, y - 10); ctx.lineTo(x + 120, y + h + 10);
+    ctx.moveTo(x + 280, y - 10); ctx.lineTo(x + 250, y + h + 10);
     ctx.stroke();
 
-    drawRoundedRect(ctx, x + 22, py + 20, isAfter ? 216 : 190, 30, 999);
+    // Nearby competitor dots
+    const compCoords = [[70, 26], [190, 62], [355, 28], [405, 58]];
+    compCoords.forEach(([cx, cy]) => {
+      ctx.beginPath();
+      ctx.arc(x + cx, y + cy, 5, 0, Math.PI * 2);
+      ctx.fillStyle = isAfter ? "#94A3B8" : "#DC2626";
+      ctx.fill();
+    });
+
+    // Primary clinic pin
+    const px = x + w * 0.52;
+    const py = y + h * 0.54;
+    ctx.beginPath();
+    ctx.arc(px, py, isAfter ? 13 : 9, 0, Math.PI * 2);
+    ctx.fillStyle = isAfter ? accent : "#64748B";
+    ctx.fill();
+    ctx.strokeStyle = "#FFFFFF";
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+
+    // Badge on map corner
+    drawRoundedRect(ctx, x + 12, y + 12, isAfter ? 164 : 156, 26, 999);
+    ctx.fillStyle = isAfter ? "#047857" : "#B91C1C";
+    ctx.fill();
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = '700 11.5px "DM Sans", sans-serif';
+    ctx.fillText(isAfter ? "TOP-3 MAP PACK TARGET" : "BURIED BELOW RIVALS", x + 23, y + 29);
+    ctx.restore();
+  }
+
+  function drawPhoneCard(ctx, p, x, isAfter, accent) {
+    const pw = 696;
+    const ph = 720;
+    const py = 136;
+
+    // iPhone outer chassis
+    drawRoundedRect(ctx, x, py, pw, ph, 42);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fill();
+    ctx.strokeStyle = isAfter ? accent : "#3A4254";
+    ctx.lineWidth = isAfter ? 4 : 2.5;
+    ctx.stroke();
+
+    // iOS Status bar + Dynamic Island
+    ctx.fillStyle = "#14161A";
+    ctx.font = '700 14px "DM Sans", sans-serif';
+    ctx.fillText("9:41", x + 36, py + 32);
+    drawRoundedRect(ctx, x + pw / 2 - 58, py + 15, 116, 26, 999);
+    ctx.fillStyle = "#14161A";
+    ctx.fill();
+
+    // Map header graphic
+    drawMiniMapBanner(ctx, x + 26, py + 54, pw - 52, 92, isAfter, accent);
+
+    // Status pill
+    drawRoundedRect(ctx, x + 26, py + 160, isAfter ? 250 : 218, 32, 999);
     ctx.fillStyle = isAfter ? "#ECFDF5" : "#FEF2F2";
     ctx.fill();
     ctx.fillStyle = isAfter ? "#047857" : "#B91C1C";
-    ctx.font = '700 13px "DM Sans", sans-serif';
-    ctx.fillText(isAfter ? `AFTER OPTIMIZATION (${p.projected_score}/100)` : `CURRENT LIVE (${p.health_score}/100)`, x + 35, py + 40);
+    ctx.font = '700 14px "DM Sans", sans-serif';
+    ctx.fillText(isAfter ? `AFTER OPTIMIZATION (${p.projected_score}/100)` : `CURRENT LIVE (${p.health_score}/100)`, x + 42, py + 181);
 
+    // Listing Title
     ctx.fillStyle = "#14161A";
-    ctx.font = '800 21px "DM Sans", sans-serif';
-    ctx.fillText(fitText(ctx, p.name, pw - 48), x + 24, py + 86);
+    ctx.font = '800 26px "DM Sans", sans-serif';
+    ctx.fillText(fitText(ctx, p.name, pw - 56), x + 26, py + 228);
 
+    // Rating + Category
     ctx.fillStyle = "#D97706";
-    ctx.font = '700 15px "DM Sans", sans-serif';
-    ctx.fillText(`${p.rating.toFixed(1)} ★★★★★`, x + 24, py + 112);
+    ctx.font = '700 17px "DM Sans", sans-serif';
+    ctx.fillText(`${p.rating.toFixed(1)} ★★★★★`, x + 26, py + 258);
     ctx.fillStyle = "#5B6472";
-    ctx.font = '500 14px "DM Sans", sans-serif';
+    ctx.font = '500 16px "DM Sans", sans-serif';
     const catRaw = isAfter
       ? `(${p.reviews} reviews) · ${p.primary_category}${p.suggested_categories?.[0] ? ` + ${p.suggested_categories[0]}` : ""}`
       : `(${p.reviews} reviews) · ${p.primary_category} (${p.category_count} cat)`;
-    ctx.fillText(fitText(ctx, catRaw, pw - 156), x + 130, py + 112);
+    ctx.fillText(fitText(ctx, catRaw, pw - 180), x + 152, py + 258);
 
+    // Google Maps Action Pills
     const actions = isAfter
       ? [["Call", true], ["Directions", true], ["Book Now", true], ["Services", true]]
       : [["Call", true], ["Directions", true], [p.website_kind === "broken" ? "Web (404)" : "No Web", false], ["Services", false]];
     actions.forEach(([lbl, ok], idx) => {
-      const bx = x + 24 + idx * 118;
-      const by = py + 132;
-      drawRoundedRect(ctx, bx, by, 110, 34, 999);
+      const bx = x + 26 + idx * 162;
+      const by = py + 280;
+      drawRoundedRect(ctx, bx, by, 150, 40, 999);
       ctx.fillStyle = ok ? (isAfter && idx === 2 ? accent : "#EEF2FF") : "#FEF2F2";
       ctx.fill();
       ctx.fillStyle = ok ? (isAfter && idx === 2 ? "#FFFFFF" : "#1D4ED8") : "#B91C1C";
-      ctx.font = '700 12.5px "DM Sans", sans-serif';
-      ctx.fillText(lbl, bx + 16, by + 22);
+      ctx.font = '700 14.5px "DM Sans", sans-serif';
+      ctx.fillText(lbl, bx + 24, by + 25);
     });
 
+    // 5 Audit / Upgrade Checklist Cards
     buildPhoneRows(p, isAfter).forEach(([head, desc], i) => {
-      const ry = py + 186 + i * 62;
-      drawRoundedRect(ctx, x + 22, ry, pw - 44, 52, 10);
+      const ry = py + 340 + i * 72;
+      drawRoundedRect(ctx, x + 26, ry, pw - 52, 60, 12);
       ctx.fillStyle = isAfter ? "#F8FAFC" : "#FAFAFA";
       ctx.fill();
       ctx.strokeStyle = isAfter ? "#D1FAE5" : "#F3D4D4";
-      ctx.lineWidth = 1;
+      ctx.lineWidth = 1.25;
       ctx.stroke();
 
       ctx.beginPath();
-      ctx.arc(x + 40, ry + 26, 5.5, 0, Math.PI * 2);
+      ctx.arc(x + 48, ry + 30, 6.5, 0, Math.PI * 2);
       ctx.fillStyle = isAfter ? "#059669" : "#DC2626";
       ctx.fill();
 
       ctx.fillStyle = "#14161A";
-      ctx.font = '700 13.5px "DM Sans", sans-serif';
-      ctx.fillText(head, x + 56, ry + 22);
+      ctx.font = '700 16px "DM Sans", sans-serif';
+      ctx.fillText(head, x + 68, ry + 26);
 
       ctx.fillStyle = "#4B515E";
-      ctx.font = '500 12px "DM Sans", sans-serif';
-      ctx.fillText(fitText(ctx, desc, pw - 110), x + 56, ry + 40);
+      ctx.font = '500 14px "DM Sans", sans-serif';
+      ctx.fillText(fitText(ctx, desc, pw - 134), x + 68, ry + 47);
     });
   }
 
   function drawMockupCanvas(canvas, p, brand) {
-    const W = 1200;
-    const H = 720;
+    const W = 1600;
+    const H = 960;
     canvas.width = W;
     canvas.height = H;
     const ctx = canvas.getContext("2d");
@@ -127,18 +189,18 @@
     ctx.fillRect(0, 0, W, H);
 
     ctx.fillStyle = "#FFFFFF";
-    ctx.font = '800 30px "DM Sans", -apple-system, sans-serif';
-    ctx.fillText(fitText(ctx, p.name, W - 340), 48, 58);
+    ctx.font = '800 38px "DM Sans", -apple-system, sans-serif';
+    ctx.fillText(fitText(ctx, p.name, W - 440), 64, 68);
 
     ctx.fillStyle = "#9BA3B4";
-    ctx.font = '500 17px "DM Sans", -apple-system, sans-serif';
+    ctx.font = '500 20px "DM Sans", -apple-system, sans-serif';
     ctx.fillText(
-      fitText(ctx, `Google Business Profile Visual Simulation  ·  ${p.neighborhood}, ${p.city}  ·  ${p.rating.toFixed(1)}★ (${p.reviews} reviews)`, W - 340),
-      48,
-      88
+      fitText(ctx, `Google Business Profile Visual Simulation  ·  ${p.neighborhood}, ${p.city}  ·  ${p.rating.toFixed(1)}★ (${p.reviews} reviews)`, W - 440),
+      64,
+      104
     );
 
-    drawRoundedRect(ctx, W - 270, 28, 222, 58, 12);
+    drawRoundedRect(ctx, W - 344, 34, 280, 74, 14);
     ctx.fillStyle = "#1B202A";
     ctx.fill();
     ctx.strokeStyle = "#2E3545";
@@ -146,39 +208,39 @@
     ctx.stroke();
 
     ctx.fillStyle = "#9BA3B4";
-    ctx.font = '600 12px "DM Sans", sans-serif';
-    ctx.fillText("GBP HEALTH SCORE", W - 250, 48);
+    ctx.font = '600 13.5px "DM Sans", sans-serif';
+    ctx.fillText("GBP HEALTH SCORE", W - 318, 58);
     ctx.fillStyle = "#F87171";
-    ctx.font = '700 22px "IBM Plex Mono", monospace';
-    ctx.fillText(`${p.health_score}`, W - 250, 74);
+    ctx.font = '700 28px "IBM Plex Mono", monospace';
+    ctx.fillText(`${p.health_score}`, W - 318, 92);
     ctx.fillStyle = "#9BA3B4";
-    ctx.fillText("→", W - 208, 74);
+    ctx.fillText("→", W - 262, 92);
     ctx.fillStyle = "#34D399";
-    ctx.fillText(`${p.projected_score}/100`, W - 178, 74);
+    ctx.fillText(`${p.projected_score}/100`, W - 224, 92);
 
-    drawPhoneCard(ctx, p, 48, false, accent);
-    drawPhoneCard(ctx, p, W - 48 - 516, true, accent);
+    drawPhoneCard(ctx, p, 64, false, accent);
+    drawPhoneCard(ctx, p, W - 64 - 696, true, accent);
 
     ctx.fillStyle = "#1B202A";
-    ctx.fillRect(0, H - 58, W, 58);
+    ctx.fillRect(0, H - 72, W, 72);
     ctx.fillStyle = accent;
-    ctx.fillRect(0, H - 58, W, 3);
+    ctx.fillRect(0, H - 72, W, 4);
 
-    let footerX = 48;
+    let footerX = 64;
     if (brand.logoImg && brand.logoImg.complete && brand.logoImg.naturalWidth > 0) {
-      const lh = 28;
-      const lw = Math.min(110, (brand.logoImg.naturalWidth / brand.logoImg.naturalHeight) * lh);
-      ctx.drawImage(brand.logoImg, footerX, H - 43, lw, lh);
-      footerX += lw + 12;
+      const lh = 34;
+      const lw = Math.min(140, (brand.logoImg.naturalWidth / brand.logoImg.naturalHeight) * lh);
+      ctx.drawImage(brand.logoImg, footerX, H - 53, lw, lh);
+      footerX += lw + 16;
     }
     ctx.fillStyle = "#FFFFFF";
-    ctx.font = '700 15px "DM Sans", sans-serif';
-    ctx.fillText(`Prepared by ${brand.agencyName}  ·  ${brand.senderName}`, footerX, H - 24);
+    ctx.font = '700 18.5px "DM Sans", sans-serif';
+    ctx.fillText(`Prepared by ${brand.agencyName}  ·  ${brand.senderName}`, footerX, H - 29);
 
     ctx.fillStyle = "#9BA3B4";
-    ctx.font = '500 13.5px "IBM Plex Mono", monospace';
+    ctx.font = '500 16.5px "IBM Plex Mono", monospace';
     const rightTxt = `Modeled Lead Recovery: ~${p.modeled_missed_leads_mo} leads/mo (${fmtUsd(p.modeled_monthly_leak_usd)}/mo est.)`;
-    ctx.fillText(rightTxt, W - 48 - ctx.measureText(rightTxt).width, H - 24);
+    ctx.fillText(rightTxt, W - 64 - ctx.measureText(rightTxt).width, H - 29);
   }
 
   function makeQrSvgDataUri(targetUrl) {

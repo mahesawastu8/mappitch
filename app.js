@@ -24,6 +24,7 @@
   }
 
   const state = {
+    defaultPayload: null,
     payload: null,
     prospects: [],
     selectedId: null,
@@ -151,9 +152,47 @@
       return el("div", { className: "mockup-frame" }, [
         canvas,
         el("div", { className: "mockup-bar" }, [
-          el("span", {}, ["White-labeled for ", el("strong", { text: state.brand.agencyName }), " · 1200×720 PNG"]),
+          el("span", {}, ["White-labeled for ", el("strong", { text: state.brand.agencyName }), " · 1600×960 Retina PNG"]),
           el("button", { type: "button", className: "btn btn-primary btn-sm", id: "btnDownloadPng", text: "Download PNG", onClick: downloadPng }),
         ]),
+      ]);
+    }
+    if (state.activeTab === "fulfillment") {
+      const kit = window.MapPitchFulfillment.buildFulfillmentKit(p);
+      const copyCard = (title, txt) => el("div", { className: "copy-block" }, [
+        el("div", { className: "copy-block-head" }, [
+          el("span", { text: title }),
+          el("button", {
+            type: "button",
+            className: "btn btn-ghost btn-sm",
+            text: "Copy",
+            onClick: () => navigator.clipboard?.writeText(txt).then(() => showToast(`${title} copied`)),
+          }),
+        ]),
+        el("pre", { text: txt }),
+      ]);
+      return el("div", { className: "gap-list" }, [
+        el("div", { className: "dossier-actions" }, [
+          el("button", {
+            type: "button",
+            className: "btn btn-primary btn-sm",
+            text: "Copy Full Week-1 Fulfillment Pack",
+            onClick: () => navigator.clipboard?.writeText(kit.fullText).then(() => showToast("Full fulfillment pack copied")),
+          }),
+          el("button", {
+            type: "button",
+            className: "btn btn-secondary btn-sm",
+            text: "Download Client Audit Microsite (.html)",
+            onClick: () => {
+              window.MapPitchFulfillment.downloadClientAuditMicrosite(p, state.brand);
+              showToast(`Exported standalone audit page for ${p.name}`);
+            },
+          }),
+        ]),
+        copyCard(`750-Char Local SEO Description (${kit.seoDesc.length} chars)`, kit.seoDesc),
+        copyCard("Diplomatic Low-Star Review Reply Draft", kit.reviewReply),
+        copyCard("Recommended Secondary GBP Categories", kit.categories.join(", ")),
+        copyCard("4 Official GBP Q&A Pairs", kit.qaPairs.map((x, i) => `Q${i + 1}: ${x.q}\nA${i + 1}: ${x.a}`).join("\n\n")),
       ]);
     }
     if (state.activeTab === "gaps") {
@@ -208,7 +247,8 @@
     const tabs = [
       ["mockup", "Dual-iPhone Mockup"],
       ["gaps", `Audit Gaps (${p.gaps.length})`],
-      ["outreach", "Cold Outreach Copy"],
+      ["outreach", "Cold Outreach"],
+      ["fulfillment", "Fulfillment Kit"],
     ];
 
     panel.replaceChildren(
@@ -231,9 +271,10 @@
         el("div", { className: "metric-box" }, [el("span", { text: "Local Rivals (3 mi)" }), el("strong", { text: String(p.competitors_3mi) })]),
       ]),
       el("div", { className: "dossier-actions" }, [
-        el("button", { type: "button", className: "btn btn-primary btn-sm", text: "Open 2-Page PDF Proposal", onClick: () => R.openProposalPdf(p, state.brand, () => showToast("Allow pop-ups to open PDF Proposal")) }),
+        el("button", { type: "button", className: "btn btn-primary btn-sm", text: "2-Page PDF Proposal", onClick: () => R.openProposalPdf(p, state.brand, () => showToast("Allow pop-ups to open PDF Proposal")) }),
+        el("button", { type: "button", className: "btn btn-secondary btn-sm", text: "Live Audit Microsite", onClick: () => window.MapPitchFulfillment.previewClientAuditMicrosite(p, state.brand, () => showToast("Allow pop-ups to preview Audit Microsite")) }),
         el("button", { type: "button", className: "btn btn-secondary btn-sm", text: "A6 Vector QR Stand", onClick: () => R.openQrStand(p, state.brand, () => showToast("Allow pop-ups to open QR Stand")) }),
-        el("button", { type: "button", className: "btn btn-ghost btn-sm", text: "Export Mockup PNG", onClick: downloadPng }),
+        el("button", { type: "button", className: "btn btn-ghost btn-sm", text: "Export PNG", onClick: downloadPng }),
       ]),
       el(
         "div",
@@ -432,6 +473,48 @@
       window.MapPitchAuditor.exportInstantlyCsv(list, state.brand);
       showToast(`Exported ${list.length} leads for Instantly / Smartlead`);
     });
+    $("#liveScannerForm")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const city = ($("#scanCityInput")?.value || "").trim();
+      const nicheKey = $("#scanNicheSelect")?.value || "dental";
+      const btn = $("#btnRunLiveScan");
+      if (!city || !btn) return;
+      btn.disabled = true;
+      btn.textContent = "Scanning Live City…";
+      try {
+        const res = await window.MapPitchScanner.scanLiveCity(city, nicheKey, state.brand.retainerUsd);
+        if (!res.prospects.length) {
+          showToast(`No ${res.nicheLabel} records returned in ${res.cityLabel} — try a larger city`);
+          return;
+        }
+        state.payload = { ...state.payload, is_illustrative_demo: false, summary: res.summary };
+        state.prospects = res.prospects;
+        state.selectedId = res.prospects[0].id;
+        const note = $("#demoDatasetNote");
+        if (note) note.textContent = `Live OpenStreetMap scan: ${res.prospects.length} real ${res.nicheLabel} listings in ${res.cityLabel}`;
+        renderSummaryStrip();
+        renderTable();
+        renderDossier();
+        showToast(`Scanned ${res.prospects.length} live businesses in ${res.cityLabel}`);
+      } catch (err) {
+        showToast(`Live scan failed (${err.message}) — try again or drop a CSV`);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Scan Live City";
+      }
+    });
+    $("#btnResetDemo")?.addEventListener("click", () => {
+      if (!state.defaultPayload) return;
+      state.payload = state.defaultPayload;
+      state.prospects = state.defaultPayload.prospects || [];
+      state.selectedId = state.prospects[0]?.id || null;
+      const note = $("#demoDatasetNote");
+      if (note) note.textContent = "Illustrative Austin, TX dental & medspa sample.";
+      renderSummaryStrip();
+      renderTable();
+      renderDossier();
+      showToast("Restored Austin, TX demo dataset");
+    });
   }
 
   async function init() {
@@ -460,6 +543,7 @@
       const resp = await fetch("./data.json", { cache: "no-cache" });
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       const payload = await resp.json();
+      state.defaultPayload = payload;
       state.payload = payload;
       state.prospects = payload.prospects || [];
       if (payload.brand) {
