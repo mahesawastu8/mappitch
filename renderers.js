@@ -11,6 +11,22 @@
       .replace(/'/g, "&#39;");
 
   const fmtUsd = (n) => "$" + Math.round(Number(n) || 0).toLocaleString("en-US");
+  const safeAccent = (hex) => (/^#[0-9a-fA-F]{6}$/.test(String(hex || "").trim()) ? String(hex).trim() : "#C43A10");
+  const safeLogoDataUrl = (url) => {
+    const s = String(url || "").trim();
+    return /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(s) ? s : "";
+  };
+  const safeHttpUrl = (url, fallback = "") => {
+    const raw = String(url || "").trim();
+    if (!raw) return fallback;
+    try {
+      const u = new URL(raw);
+      if (u.protocol === "http:" || u.protocol === "https:") return u.href;
+    } catch {
+      // invalid URL
+    }
+    return fallback;
+  };
 
   function fitText(ctx, text, maxW) {
     let out = String(text || "");
@@ -185,7 +201,7 @@
     canvas.width = W;
     canvas.height = H;
     const ctx = canvas.getContext("2d");
-    const accent = brand.accentColor || "#D44418";
+    const accent = safeAccent(brand.accentColor);
 
     ctx.fillStyle = "#12151B";
     ctx.fillRect(0, 0, W, H);
@@ -246,13 +262,27 @@
     ctx.fillText(rightTxt, W - 64 - ctx.measureText(rightTxt).width, H - 29);
   }
 
-  function makeQrSvgDataUri(targetUrl) {
+  function makeQrSvgDataUri(targetUrl, fallbackUrl = "https://www.google.com/maps") {
     if (typeof window.qrcode !== "function") return "";
-    const qr = window.qrcode(0, "M");
-    qr.addData(targetUrl);
-    qr.make();
-    const svgTag = qr.createSvgTag({ cellSize: 5, margin: 3, scalable: true });
-    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgTag);
+    const encodeSvg = (u) => {
+      const qr = window.qrcode(0, "M");
+      qr.addData(u);
+      qr.make();
+      const svgTag = qr.createSvgTag({ cellSize: 5, margin: 3, scalable: true });
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgTag);
+    };
+    const primary = String(targetUrl || "").trim();
+    const safeFallback = String(fallbackUrl || "https://www.google.com/maps").slice(0, 1000);
+    const chosen = primary && primary.length <= 1000 ? primary : safeFallback;
+    try {
+      return encodeSvg(chosen);
+    } catch {
+      try {
+        return encodeSvg(safeFallback);
+      } catch {
+        return "";
+      }
+    }
   }
 
   function openHtmlDocument(html, onBlocked) {
@@ -264,13 +294,20 @@
     win.document.open();
     win.document.write(html);
     win.document.close();
+    win.opener = null;
   }
 
   function openProposalPdf(p, brand, onBlocked) {
-    const accent = brand.accentColor || "#D44418";
+    const accent = safeAccent(brand.accentColor);
+    const logoUrl = safeLogoDataUrl(brand.logoDataUrl);
     const retainer = fmtUsd(brand.retainerUsd);
-    const logoHtml = brand.logoDataUrl
-      ? `<img src="${brand.logoDataUrl}" alt="${esc(brand.agencyName)}" style="height:26px;max-width:140px;object-fit:contain;margin-bottom:4px;display:block">`
+    const ratingMeta = Number(p.reviews || 0) > 0
+      ? `${p.rating.toFixed(1)}★ (${p.reviews} reviews)`
+      : "Google Maps Listing Audit";
+    const baseCust = Math.max(3, Math.round(p.modeled_missed_leads_mo * 0.45));
+    const baseRev = Math.max(p.modeled_monthly_leak_usd, p.customer_ltv_usd * baseCust);
+    const logoHtml = logoUrl
+      ? `<img src="${esc(logoUrl)}" alt="${esc(brand.agencyName)}" style="height:26px;max-width:140px;object-fit:contain;margin-bottom:4px;display:block">`
       : "";
     const gapsHtml = (p.gaps || []).slice(0, 5).map((g) => `
       <tr>
@@ -281,7 +318,7 @@
     `).join("");
     const sampleRevHtml = p.sample_low_review ? `
       <div class="quote-box">
-        <div class="quote-meta">Recent Unreplied ${p.sample_low_review.stars}★ Review · ${esc(p.sample_low_review.author)} (${esc(p.sample_low_review.when)})</div>
+        <div class="quote-meta">Recent Unreplied ${Number(p.sample_low_review.stars) || 0}★ Review · ${esc(p.sample_low_review.author)} (${esc(p.sample_low_review.when)})</div>
         <p>"${esc(p.sample_low_review.text)}"</p>
       </div>
     ` : "";
@@ -295,7 +332,7 @@ body{margin:0;font-family:"DM Sans",-apple-system,sans-serif;color:#14161A;backg
 .bar{max-width:820px;margin:16px auto;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;background:#14161A;color:#FFF;border-radius:10px}
 .bar button{padding:8px 16px;border:0;border-radius:8px;background:${accent};color:#FFF;font-weight:700;cursor:pointer;font-family:inherit}
 .page{max-width:820px;margin:0 auto 20px;background:#FFF;padding:34px 38px;border-radius:12px;border:1px solid #DFDCD4}
-.p-head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid ${accent};padding-bottom:14px;margin-bottom:20px}
+.p-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;border-bottom:2px solid ${accent};padding-bottom:14px;margin-bottom:20px}
 .agency{font-weight:800;font-size:15px;color:${accent}}
 h1{margin:4px 0;font-size:23px;font-weight:800;letter-spacing:-0.025em}
 .meta{color:#525866;font-size:12.5px}
@@ -329,8 +366,8 @@ td{padding:9px 8px;border-bottom:1px solid #ECEAE3;vertical-align:top}
 <div class="bar"><span>2-Page White-Label Proposal · Branded for ${esc(brand.agencyName)}</span><button onclick="window.print()">Print / Save 2-Page PDF</button></div>
 <article class="page">
   <header class="p-head">
-    <div>${logoHtml}<div class="agency">${esc(brand.agencyName)}</div><h1>Google Maps Growth Audit: ${esc(p.name)}</h1><div class="meta">${esc(p.neighborhood)}, ${esc(p.city)} · ${esc(p.niche)} · ${p.rating.toFixed(1)}★ (${p.reviews} reviews)</div></div>
-    <div style="text-align:right"><div class="meta">Prepared by <strong>${esc(brand.senderName)}</strong></div><div class="meta">${new Date().toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })}</div></div>
+    <div>${logoHtml}<div class="agency">${esc(brand.agencyName)}</div><h1>Google Maps Growth Audit: ${esc(p.name)}</h1><div class="meta">${esc(p.neighborhood)}, ${esc(p.city)} · ${esc(p.niche)} · ${esc(ratingMeta)}</div></div>
+    <div style="text-align:right;white-space:nowrap;flex-shrink:0"><div class="meta">Prepared by <strong>${esc(brand.senderName)}</strong></div><div class="meta">${new Date().toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })}</div></div>
   </header>
   <div class="kpi-row">
     <div class="kpi"><span>Current GBP Health</span><strong style="color:#B91C1C">${p.health_score}/100</strong></div>
@@ -354,8 +391,8 @@ td{padding:9px 8px;border-bottom:1px solid #ECEAE3;vertical-align:top}
   <h2>Projected ROI Math (Illustrative Model)</h2>
   <table><thead><tr><th>Metric</th><th class="num">Conservative</th><th class="num">Base Case</th></tr></thead><tbody>
     <tr><td>Average New ${esc(p.niche)} Customer Value</td><td class="num mono">${fmtUsd(p.customer_ltv_usd)}</td><td class="num mono">${fmtUsd(p.customer_ltv_usd)}</td></tr>
-    <tr><td>Recovered Monthly Customers from Google Maps</td><td class="num mono">2 / mo</td><td class="num mono">${Math.max(3, Math.round(p.modeled_missed_leads_mo * 0.45))} / mo</td></tr>
-    <tr><td><strong>Estimated Monthly Revenue Added</strong></td><td class="num mono"><strong>${fmtUsd(p.customer_ltv_usd * 2)}/mo</strong></td><td class="num mono"><strong>${fmtUsd(p.modeled_monthly_leak_usd)}/mo</strong></td></tr>
+    <tr><td>Recovered Monthly Customers from Google Maps</td><td class="num mono">2 / mo</td><td class="num mono">${baseCust} / mo</td></tr>
+    <tr><td><strong>Estimated Monthly Revenue Added</strong></td><td class="num mono"><strong>${fmtUsd(p.customer_ltv_usd * 2)}/mo</strong></td><td class="num mono"><strong>${fmtUsd(baseRev)}/mo</strong></td></tr>
   </tbody></table>
   <div class="invest">
     <div><h3>Local Pack Growth &amp; Reputation Retainer</h3><p>Full overhaul in Week 1 + ongoing weekly review management, Google Posts, spam defense against ${esc(p.top_competitor || "local competitors")}, and monthly ROI reporting. Month-to-month.</p></div>
@@ -367,13 +404,18 @@ td{padding:9px 8px;border-bottom:1px solid #ECEAE3;vertical-align:top}
   }
 
   function openQrStand(p, brand, onBlocked) {
-    const accent = brand.accentColor || "#D44418";
+    const accent = safeAccent(brand.accentColor);
+    const logoUrl = safeLogoDataUrl(brand.logoDataUrl);
+    const fallbackMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${p.name} ${p.city}`)}`;
     const targetUrl = p.place_id
       ? `https://search.google.com/local/writereview?placeid=${encodeURIComponent(p.place_id)}`
-      : p.maps_url;
-    const qrUri = makeQrSvgDataUri(targetUrl);
-    const logoHtml = brand.logoDataUrl
-      ? `<img src="${brand.logoDataUrl}" alt="${esc(brand.agencyName)}" style="height:20px;max-width:120px;object-fit:contain;vertical-align:middle;margin-right:6px">`
+      : safeHttpUrl(p.maps_url, fallbackMapsUrl);
+    const qrUri = makeQrSvgDataUri(targetUrl, fallbackMapsUrl);
+    const qrBodyHtml = qrUri
+      ? `<img src="${qrUri}" alt="Google Review Vector QR Code" width="196" height="196">`
+      : `<div style="width:196px;height:196px;display:grid;place-items:center;color:#14161A;font-size:12px;font-weight:700">Scan on Google Maps</div>`;
+    const logoHtml = logoUrl
+      ? `<img src="${esc(logoUrl)}" alt="${esc(brand.agencyName)}" style="height:20px;max-width:120px;object-fit:contain;vertical-align:middle;margin-right:6px">`
       : "";
     const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>QR Review Stand — ${esc(p.name)}</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700;800&display=swap" rel="stylesheet">
@@ -385,12 +427,12 @@ td{padding:9px 8px;border-bottom:1px solid #ECEAE3;vertical-align:top}
 @media print{body{background:#FFF;padding:0}.bar{display:none}.card{border-radius:0}}</style></head><body>
 <div class="bar"><span>A6 Vector QR Standee (100% Offline SVG)</span><button onclick="window.print()">Print / Save PDF</button></div>
 <div class="card">
-  <div><div style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:${accent};font-weight:700">Google Review</div>
+  <div><div style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#FDBA74;color:color-mix(in srgb, ${accent} 38%, #FFFFFF);font-weight:700">Google Review</div>
   <div style="font-size:23px;font-weight:800;margin:8px 0 4px">${esc(p.name)}</div>
   <div style="font-size:12px;color:#9BA3B4">${esc(p.neighborhood)}, ${esc(p.city)}</div></div>
   <div><div style="font-size:24px;letter-spacing:4px;color:#F59E0B;margin-bottom:8px">★★★★★</div>
   <div style="font-size:15px;font-weight:700;margin-bottom:10px">Loved your visit today?<br>Scan to share a 15-second Google review.</div>
-  <div class="qr"><img src="${qrUri}" alt="Google Review Vector QR Code" width="196" height="196"></div></div>
+  <div class="qr">${qrBodyHtml}</div></div>
   <div style="font-size:11px;color:#9BA3B4;border-top:1px solid #2A303D;padding-top:12px">${logoHtml}Designed by ${esc(brand.agencyName)}</div>
 </div></body></html>`;
     openHtmlDocument(html, onBlocked);
@@ -399,12 +441,16 @@ td{padding:9px 8px;border-bottom:1px solid #ECEAE3;vertical-align:top}
   function buildOutreachCopy(p, brand) {
     const topGap = p.gaps[0]?.title || "key Google Maps visibility gaps";
     const secondGap = p.gaps[1]?.title || "unoptimized service categories";
+    const hasReviews = Number(p.reviews || 0) > 0;
+    const emailLead = hasReviews
+      ? `I was reviewing top ${p.niche.toLowerCase()} listings in ${p.neighborhood} and noticed your ${p.rating.toFixed(1)}-star reputation (${p.reviews} reviews) is strong, but two technical issues on Google Maps are costing you local calls right now:`
+      : `I was reviewing top ${p.niche.toLowerCase()} listings in ${p.neighborhood} and noticed two technical issues on ${p.name}'s Google Maps profile that are costing you local calls right now:`;
     const email = [
       `Subject: Quick visual mockup for ${p.name}'s Google Maps profile`,
       "",
       `Hi ${p.name} team,`,
       "",
-      `I was reviewing top ${p.niche.toLowerCase()} listings in ${p.neighborhood} and noticed your ${p.rating.toFixed(1)}-star reputation (${p.reviews} reviews) is strong, but two technical issues on Google Maps are costing you local calls right now:`,
+      emailLead,
       `- ${topGap}`,
       `- ${secondGap}`,
       "",
@@ -416,7 +462,9 @@ td{padding:9px 8px;border-bottom:1px solid #ECEAE3;vertical-align:top}
       `${brand.senderName}`,
       `${brand.agencyName}`,
     ].join("\n");
-    const dm = `Hey! Noticed ${p.name} in ${p.neighborhood} has ${p.rating.toFixed(1)}★ (${p.reviews} reviews) but ${topGap.toLowerCase()} on Google Maps. Put together a quick Before/After phone mockup showing how it'd look fixed — mind if I drop it here?`;
+    const dm = hasReviews
+      ? `Hey! Noticed ${p.name} in ${p.neighborhood} has ${p.rating.toFixed(1)}★ (${p.reviews} reviews) but ${topGap.toLowerCase()} on Google Maps. Put together a quick Before/After phone mockup showing how it'd look fixed — mind if I drop it here?`
+      : `Hey! Noticed ${p.name} in ${p.neighborhood} currently shows ${topGap.toLowerCase()} on Google Maps. Put together a quick Before/After phone mockup showing how it'd look fixed — mind if I drop it here?`;
     return { email, dm };
   }
 
