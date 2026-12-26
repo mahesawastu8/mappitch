@@ -13,15 +13,23 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import os
 import re
 import urllib.parse
 import urllib.request
 from pathlib import Path
 from typing import Any
 
-from auditor import is_safe_public_url
+from auditor import (
+    _SafeRedirectHandler,
+    csv_safe_cell,
+    is_safe_public_url,
+    prepare_http_url,
+)
 
-DEMO_BASE_URL = "https://mahesawastu8.github.io/mappitch/"
+DEMO_BASE_URL = os.environ.get(
+    "MAPPITCH_DEMO_URL", "https://youragency.com/mappitch/"
+)
 DEFAULT_COLOR = "D44418"
 
 _EMAIL_RE = re.compile(r"\b([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})\b")
@@ -49,6 +57,20 @@ def clean_hex(color: str) -> str:
     return raw.upper() if len(raw) == 6 else DEFAULT_COLOR
 
 
+def parse_retainer_usd(val: Any, default: int = 1500) -> int:
+    """Parse retainer strings like '$1,500' or 'N/A' into a positive integer."""
+    if val is None or isinstance(val, bool):
+        return default
+    cleaned = str(val).replace("$", "").replace(",", "").strip()
+    if not cleaned:
+        return default
+    try:
+        parsed = int(float(cleaned))
+        return parsed if parsed > 0 else default
+    except (TypeError, ValueError):
+        return default
+
+
 def extract_email_and_color_from_html(html_text: str) -> tuple[str, str]:
     email = ""
     for match in _EMAIL_RE.findall(html_text or ""):
@@ -64,16 +86,13 @@ def extract_email_and_color_from_html(html_text: str) -> tuple[str, str]:
 
 def inspect_agency_site(url: str, timeout: float = 6.0) -> tuple[str, str]:
     """SSRF-safe fetch of agency homepage to extract public contact email & theme hex color."""
-    clean = str(url or "").strip()
-    if not clean:
-        return "", ""
-    if not clean.startswith(("http://", "https://")):
-        clean = "https://" + clean
-    if not is_safe_public_url(clean):
+    clean = prepare_http_url(url)
+    if not clean or not is_safe_public_url(clean):
         return "", ""
     req = urllib.request.Request(clean, headers={"User-Agent": "MapPitchOutreach/1.0"})
+    opener = urllib.request.build_opener(_SafeRedirectHandler)
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
+        with opener.open(req, timeout=timeout) as resp:
             body = resp.read(160_000).decode("utf-8", errors="ignore")
             return extract_email_and_color_from_html(body)
     except Exception:
@@ -84,16 +103,22 @@ def build_personalized_demo_url(
     agency_name: str,
     sender_name: str = "Founder",
     brand_color: str = DEFAULT_COLOR,
-    retainer_usd: int = 1500,
-    base_url: str = DEMO_BASE_URL,
+    retainer_usd: Any = 1500,
+    base_url: str | None = None,
 ) -> str:
-    params = urllib.parse.urlencode({
-        "agency": agency_name.strip(),
-        "sender": sender_name.strip() or "Founder",
-        "retainer": str(max(300, int(retainer_usd or 1500))),
-        "color": clean_hex(brand_color),
-    })
-    return f"{base_url.rstrip('/')}/?{params}#studio"
+    resolved_base = (
+        base_url or os.environ.get("MAPPITCH_DEMO_URL") or DEMO_BASE_URL
+    ).strip()
+    retainer_val = parse_retainer_usd(retainer_usd, 1500)
+    params = urllib.parse.urlencode(
+        {
+            "agency": agency_name.strip(),
+            "sender": sender_name.strip() or "Founder",
+            "retainer": str(max(300, retainer_val)),
+            "color": clean_hex(brand_color),
+        }
+    )
+    return f"{resolved_base.rstrip('/')}/?{params}#studio"
 
 
 def build_agency_messages(
@@ -102,7 +127,7 @@ def build_agency_messages(
     first_name: str,
     city: str,
     demo_url: str,
-    your_name: str = "Dimas",
+    your_name: str = "Founder",
 ) -> dict[str, str]:
     greeting = f"Hi {first_name}," if first_name else f"Hi {agency_name} team,"
     city_clause = f" in {city}" if city else ""
@@ -141,14 +166,22 @@ def build_agency_messages(
 
 def discover_agencies_in_city(city_query: str, limit: int = 25) -> list[dict[str, Any]]:
     """Discover real marketing/advertising/web agencies in a city via Nominatim + Overpass."""
-    geo_url = f"https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q={urllib.parse.quote(city_query)}"
-    req = urllib.request.Request(geo_url, headers={"User-Agent": "MapPitchAgencyFinder/1.0"})
+    geo_url = (
+        "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q="
+        f"{urllib.parse.quote(city_query)}"
+    )
+    req = urllib.request.Request(
+        geo_url,
+        headers={"User-Agent": "MapPitchAgencyFinder/1.0"},
+    )
     with urllib.request.urlopen(req, timeout=15) as resp:
         hits = json.loads(resp.read().decode("utf-8"))
     if not hits:
         return []
     lat, lon = float(hits[0]["lat"]), float(hits[0]["lon"])
-    city_label = ", ".join(str(hits[0].get("display_name", city_query)).split(",")[:2]).strip()
+    city_label = ", ".join(
+        str(hits[0].get("display_name", city_query)).split(",")[:2]
+    ).strip()
 
     ov_query = (
         f"[out:json][timeout:20];("
@@ -173,15 +206,21 @@ def discover_agencies_in_city(city_query: str, limit: int = 25) -> list[dict[str
         if not name or name.lower() in seen:
             continue
         seen.add(name.lower())
-        out.append({
-            "agency_name": name,
-            "founder_name": "",
-            "email": str(tags.get("email") or tags.get("contact:email") or "").strip(),
-            "website": str(tags.get("website") or tags.get("contact:website") or "").strip(),
-            "city": city_label,
-            "brand_color": "",
-            "retainer_usd": 1500,
-        })
+        out.append(
+            {
+                "agency_name": name,
+                "founder_name": "",
+                "email": str(
+                    tags.get("email") or tags.get("contact:email") or ""
+                ).strip(),
+                "website": str(
+                    tags.get("website") or tags.get("contact:website") or ""
+                ).strip(),
+                "city": city_label,
+                "brand_color": "",
+                "retainer_usd": 1500,
+            }
+        )
         if len(out) >= limit:
             break
     return out
@@ -192,7 +231,8 @@ def generate_outreach_csv(
     out_csv: Path,
     *,
     enrich_sites: bool = False,
-    your_name: str = "Dimas",
+    your_name: str = "Founder",
+    demo_url: str | None = None,
 ) -> int:
     headers = [
         "agency_name",
@@ -216,12 +256,16 @@ def generate_outreach_csv(
             agency_name = str(row.get("agency_name") or row.get("name") or "").strip()
             if not agency_name:
                 continue
-            first_name = str(row.get("founder_name") or row.get("first_name") or "").strip().split(" ")[0]
+            first_name = (
+                str(row.get("founder_name") or row.get("first_name") or "")
+                .strip()
+                .split(" ")[0]
+            )
             email = str(row.get("email") or "").strip()
             website = str(row.get("website") or "").strip()
             city = str(row.get("city") or "").strip()
             color = str(row.get("brand_color") or "").strip()
-            retainer = int(float(row.get("retainer_usd") or 1500))
+            retainer = parse_retainer_usd(row.get("retainer_usd"), 1500)
 
             if enrich_sites and website and (not email or not color):
                 found_email, found_color = inspect_agency_site(website)
@@ -231,44 +275,83 @@ def generate_outreach_csv(
                     color = found_color
 
             color_hex = clean_hex(color)
-            demo_url = build_personalized_demo_url(
+            personalized_url = build_personalized_demo_url(
                 agency_name=agency_name,
                 sender_name=first_name or "Founder",
                 brand_color=color_hex,
                 retainer_usd=retainer,
+                base_url=demo_url,
             )
             msgs = build_agency_messages(
                 agency_name=agency_name,
                 first_name=first_name,
                 city=city,
-                demo_url=demo_url,
+                demo_url=personalized_url,
                 your_name=your_name,
             )
-            writer.writerow([
+            row_values = [
                 agency_name,
                 first_name,
                 email,
                 website,
                 city,
                 f"#{color_hex}",
-                demo_url,
+                personalized_url,
                 msgs["subject"],
                 msgs["email_body"],
                 msgs["followup_1"],
                 msgs["linkedin_dm"],
-            ])
+            ]
+            writer.writerow([csv_safe_cell(cell) for cell in row_values])
             written += 1
     return written
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Generate personalized MapPitch demo links & B2B outreach CSV for Local SEO agencies")
-    ap.add_argument("--input", type=Path, default=None, help="Input CSV of target agencies")
-    ap.add_argument("--find-agencies", type=str, default=None, help="Discover real marketing/SEO agencies in a city (e.g. 'Austin, TX')")
-    ap.add_argument("--limit", type=int, default=25, help="Max agencies when using --find-agencies")
-    ap.add_argument("--enrich-sites", action="store_true", help="Visit public agency sites (SSRF-safe) to pull email & brand hex color")
-    ap.add_argument("--your-name", type=str, default="Dimas", help="Your sender name")
-    ap.add_argument("--out", type=Path, required=True, help="Output CSV path (Instantly/Smartlead ready)")
+    ap = argparse.ArgumentParser(
+        description=(
+            "Generate personalized MapPitch demo links & B2B outreach CSV "
+            "for Local SEO agencies"
+        )
+    )
+    ap.add_argument(
+        "--input",
+        type=Path,
+        default=None,
+        help="Input CSV of target agencies",
+    )
+    ap.add_argument(
+        "--find-agencies",
+        type=str,
+        default=None,
+        help="Discover real marketing/SEO agencies in a city (e.g. 'Austin, TX')",
+    )
+    ap.add_argument(
+        "--limit",
+        type=int,
+        default=25,
+        help="Max agencies when using --find-agencies",
+    )
+    ap.add_argument(
+        "--enrich-sites",
+        action="store_true",
+        help="Visit public agency sites (SSRF-safe) to pull email & brand hex color",
+    )
+    ap.add_argument(
+        "--your-name", type=str, default="Founder", help="Your sender name"
+    )
+    ap.add_argument(
+        "--demo-url",
+        type=str,
+        default=None,
+        help="Base URL for your hosted MapPitch portal (overrides MAPPITCH_DEMO_URL)",
+    )
+    ap.add_argument(
+        "--out",
+        type=Path,
+        required=True,
+        help="Output CSV path (Instantly/Smartlead ready)",
+    )
     args = ap.parse_args()
 
     if args.find_agencies:
@@ -277,9 +360,17 @@ def main() -> None:
         with args.input.open("r", encoding="utf-8-sig", newline="") as fh:
             agencies = [dict(r) for r in csv.DictReader(fh)]
     else:
-        raise SystemExit("Provide either --input <agencies.csv> or --find-agencies '<City, Country>'.")
+        raise SystemExit(
+            "Provide either --input <agencies.csv> or --find-agencies '<City, Country>'."
+        )
 
-    count = generate_outreach_csv(agencies, args.out, enrich_sites=args.enrich_sites, your_name=args.your_name)
+    count = generate_outreach_csv(
+        agencies,
+        args.out,
+        enrich_sites=args.enrich_sites,
+        your_name=args.your_name,
+        demo_url=args.demo_url,
+    )
     print(f"Generated {count} personalized agency pitches -> {args.out}")
 
 

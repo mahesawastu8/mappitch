@@ -76,7 +76,7 @@
     throw lastErr || new Error("Live map directory temporarily unavailable");
   }
 
-  function osmElementToRawBusiness(el, cityLabel, nicheKey) {
+  function osmElementToRawBusiness(el, cityLabel, nicheKey, competitorsCount) {
     const t = el.tags || {};
     const name = String(t.name || "").trim();
     if (!name || name.length < 2) return null;
@@ -118,7 +118,7 @@
       unreplied_low_star: 0,
       hours_days: missingHours ? 0 : 6,
       photo_count: 0,
-      competitors_3mi: 0,
+      competitors_3mi: Math.max(1, Number(competitorsCount) || 1),
       data_source: "live_osm",
     };
   }
@@ -127,10 +127,12 @@
     const geo = await geocodeCity(cityQuery);
     const q = buildOverpassQuery(geo.lat, geo.lon, nicheKey);
     const json = await fetchOverpass(q);
+    const elements = json.elements || [];
+    const competitors3mi = Math.max(1, elements.length - 1);
     const seen = new Set();
     const audited = [];
-    for (const el of (json.elements || [])) {
-      const raw = osmElementToRawBusiness(el, geo.displayName, nicheKey);
+    for (const el of elements) {
+      const raw = osmElementToRawBusiness(el, geo.displayName, nicheKey, competitors3mi);
       if (!raw) continue;
       const dedup = raw.name.toLowerCase();
       if (seen.has(dedup)) continue;

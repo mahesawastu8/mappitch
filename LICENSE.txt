@@ -1,0 +1,55 @@
+MapPitch Agency Kit — Commercial Solo & Agency License (v1.0)
+Copyright (c) 2026 MapPitch. All rights reserved.
+
+This license governs your use of the MapPitch Agency Kit source code,
+white-label web studio, Python audit engine, sample datasets, and templates
+(collectively, the "Software"). By downloading, installing, or using the
+Software, you agree to these terms.
+
+1. GRANT OF COMMERCIAL RIGHTS (SOLO & AGENCY)
+   Subject to compliance with this License, MapPitch grants you a non-exclusive,
+   non-transferable, perpetual, worldwide license for one (1) solo consultant
+   or one (1) agency legal entity (including its employees and contractors
+   working directly on the agency's client engagements) to:
+   a) Generate unlimited white-label client audits, Dual-iPhone PNG mockups,
+      2-page PDF proposals, A6 QR review stands, and outreach CSVs under your
+      agency's own brand name, domain, and styling.
+   b) Deploy unlimited private or client-facing static portals built with the
+      Software (e.g., on Cloudflare Pages, Netlify, Vercel, or GitHub Pages)
+      for prospecting, pre-sales, and active client reporting.
+   c) Modify and customize the Software's branding, copy, scoring weights, and
+      layout to fit your agency's internal workflow and service offerings.
+   d) Sell Local SEO audits, Google Business Profile optimization, consulting,
+      and monthly retainers using outputs created with the Software, retaining
+      100% of your client revenue with no recurring royalties.
+
+2. RESTRICTIONS (WHAT IS PROHIBITED)
+   You may NOT:
+   a) Resell, redistribute, sublicense, rent, lease, lend, or transfer the
+      Software source kit (in whole or in part, modified or unmodified) to any
+      third party.
+   b) Package or publish the Software as a competing template, developer kit,
+      downloadable product, course bonus bundle, PLR/MRR product, or public
+      open-source repository.
+   c) Offer the Software itself as a standalone multi-tenant SaaS or self-serve
+      audit tool sold directly to other agencies or the general public.
+   d) Share your purchased archive or license outside your own solo business or
+      agency entity.
+
+3. OWNERSHIP
+   MapPitch retains all copyright, title, and intellectual property rights in
+   the original Software. You retain full ownership of your own prospect data,
+   client reports, custom copy, and branding assets.
+
+4. DATA & OUTREACH COMPLIANCE
+   You are solely responsible for ensuring that any prospect lists, website
+   checks, emails, or outreach campaigns you run comply with applicable laws
+   and third-party terms (including CAN-SPAM, GDPR, CASL, and directory terms).
+   Sample datasets included in this kit are illustrative placeholders only.
+
+5. NO WARRANTY & LIMITATION OF LIABILITY
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS
+   FOR A PARTICULAR PURPOSE, OR NON-INFRINGEMENT. IN NO EVENT SHALL THE AUTHORS
+   OR COPYRIGHT HOLDERS BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, OR
+   CONSEQUENTIAL DAMAGES ARISING FROM USE OF THE SOFTWARE.

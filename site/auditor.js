@@ -82,6 +82,26 @@
     return Number.isFinite(n) ? n : fb;
   }
 
+  function parseBool(v) {
+    if (typeof v === "boolean") return v;
+    const raw = String(v ?? "").trim().toLowerCase();
+    if (raw === "true" || raw === "1" || raw === "yes" || raw === "y") return true;
+    if (raw === "false" || raw === "0" || raw === "no" || raw === "n" || raw === "") return false;
+    return false;
+  }
+
+  function safeHttpUrl(url, fallback = "") {
+    const raw = String(url || "").trim();
+    if (!raw) return fallback;
+    try {
+      const u = new URL(raw);
+      if (u.protocol === "http:" || u.protocol === "https:") return u.href;
+    } catch {
+      // invalid URL
+    }
+    return fallback;
+  }
+
   function parseClaimed(r) {
     const raw = String(r.claimed ?? r.owner_status ?? r.verified ?? "").trim().toLowerCase();
     if (!raw) return null;
@@ -111,6 +131,12 @@
     const primaryCat = String(r.primary_category || r.category || r.type || "Local Business").trim();
     const emailRaw = Array.isArray(r.emails) ? r.emails[0] : (r.email || r.emails || "");
     const email = String(emailRaw || "").split(/[,;\s]+/).find((x) => x.includes("@")) || "";
+    const fallbackMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${name} ${cityFull}`)}`;
+    const hasLinkMenu = Boolean(
+      String(r.menu_link || "").trim()
+      || String(r.reservation_link || "").trim()
+      || (Array.isArray(r.order_links) ? r.order_links.length > 0 : String(r.order_links || "").trim())
+    );
 
     return {
       id: String(r.id || "").trim(),
@@ -129,10 +155,10 @@
       phone: String(r.phone || "").trim(),
       email,
       place_id: String(r.place_id || "").trim(),
-      maps_url: String(r.maps_url || r.location_link || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${name} ${cityFull}`)}`),
+      maps_url: safeHttpUrl(r.maps_url || r.location_link, fallbackMapsUrl),
       category_count: catCount,
       description_len: Math.max(0, toInt(r.description_len, String(r.description || "").trim().length)),
-      has_services_menu: Boolean(r.has_services_menu || r.menu_link || r.reservation_link || r.order_links),
+      has_services_menu: parseBool(r.has_services_menu) || hasLinkMenu,
       reply_rate_pct: Math.max(0, Math.min(100, toFloat(r.reply_rate_pct, 0))),
       unreplied_low_star: Math.max(0, toInt(r.unreplied_low_star, Math.min(6, lowRevSum))),
       hours_days: Math.max(0, Math.min(7, toInt(r.hours_days, r.hours || r.working_hours ? 6 : 5))),
@@ -309,7 +335,10 @@
   }
 
   function csvEsc(val) {
-    const s = String(val ?? "");
+    let s = String(val ?? "");
+    if (/^[\t\r ]*[=+\-@]/.test(s) || /^[\t\r]/.test(s)) {
+      s = "'" + s;
+    }
     return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
   }
 
@@ -323,7 +352,9 @@
       const g1 = p.gaps[0]?.title || "key Google Maps visibility gaps";
       const g2 = p.gaps[1]?.title || "missing secondary categories";
       const subject = `Quick visual mockup for ${p.name}'s Google Maps profile`;
-      const opener = `Noticed ${p.name} in ${p.neighborhood} has ${p.rating.toFixed(1)} stars (${p.reviews} reviews) but ${g1.toLowerCase()} on Google Maps. Built a 1-image Before/After mockup under ${brand.agencyName} — mind if I send it over? — ${brand.senderName}`;
+      const opener = Number(p.reviews || 0) > 0
+        ? `Noticed ${p.name} in ${p.neighborhood} has ${p.rating.toFixed(1)} stars (${p.reviews} reviews) but ${g1.toLowerCase()} on Google Maps. Built a 1-image Before/After mockup under ${brand.agencyName} — mind if I send it over? — ${brand.senderName}`
+        : `Noticed ${p.name} in ${p.neighborhood} currently shows ${g1.toLowerCase()} on Google Maps. Built a 1-image Before/After mockup under ${brand.agencyName} — mind if I send it over? — ${brand.senderName}`;
       return [
         p.name, p.city, p.neighborhood, p.email || "", p.phone || "", p.health_score, p.tier,
         g1, g2, p.modeled_monthly_leak_usd, subject, opener, p.maps_url,
@@ -345,5 +376,6 @@
     buildSummary,
     parseUploadedFile,
     exportInstantlyCsv,
+    safeHttpUrl,
   };
 })();

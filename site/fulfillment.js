@@ -11,14 +11,23 @@
       .replace(/'/g, "&#39;");
 
   const fmtUsd = (n) => "$" + Math.round(Number(n) || 0).toLocaleString("en-US");
+  const safeAccent = (hex) => (/^#[0-9a-fA-F]{6}$/.test(String(hex || "").trim()) ? String(hex).trim() : "#C43A10");
+  const safeLogoDataUrl = (url) => {
+    const s = String(url || "").trim();
+    return /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(s) ? s : "";
+  };
 
   function buildFulfillmentKit(p) {
+    const hasReviews = Number(p.reviews || 0) > 0;
     const cats = (p.suggested_categories && p.suggested_categories.length)
       ? p.suggested_categories
       : ["Local Service Specialist", "Consultation Center", "Emergency Service"];
+    const revSentence = hasReviews
+      ? `backed by ${p.rating.toFixed(1)} stars across ${p.reviews} verified local client reviews. `
+      : `delivering responsive, verified local service across ${p.neighborhood}. `;
     const seoDesc = (
       `${p.name} is a trusted ${p.niche.toLowerCase()} serving ${p.neighborhood} and greater ${p.city}, ` +
-      `backed by ${p.rating.toFixed(1)} stars across ${p.reviews} verified local client reviews. ` +
+      revSentence +
       `Our experienced team specializes in ${p.primary_category.toLowerCase()}, ${cats.slice(0, 2).join(", ").toLowerCase()}, ` +
       `and transparent same-week scheduling designed for busy ${p.neighborhood} residents. ` +
       `Whether you are visiting for a first consultation or ongoing care, we prioritize clear upfront pricing, ` +
@@ -49,11 +58,14 @@
       },
     ];
 
+    const postRevLine = hasReviews
+      ? `With ${p.rating.toFixed(1)}★ from ${p.reviews} local reviews, our team makes scheduling fast and transparent.`
+      : `Our ${p.neighborhood} team makes scheduling fast, friendly, and transparent.`;
     const googlePosts = [
       {
         title: `Now Welcoming New ${p.neighborhood} Appointments — ${p.name}`,
         cta: "Book Online",
-        body: `Looking for a reliable ${p.primary_category.toLowerCase()} in ${p.neighborhood}, ${p.city}? With ${p.rating.toFixed(1)}★ from ${p.reviews} local reviews, our team makes scheduling fast and transparent. Tap below to reserve your preferred slot this week.`,
+        body: `Looking for a reliable ${p.primary_category.toLowerCase()} in ${p.neighborhood}, ${p.city}? ${postRevLine} Tap below to reserve your preferred slot this week.`,
       },
       {
         title: `Transparent ${p.niche} Consultations Near ${p.neighborhood}`,
@@ -75,12 +87,20 @@
   }
 
   function buildClientAuditMicrositeHtml(p, brand) {
-    const accent = brand.accentColor || "#D44418";
+    const accent = safeAccent(brand.accentColor);
+    const logoUrl = safeLogoDataUrl(brand.logoDataUrl);
     const kit = buildFulfillmentKit(p);
-    const logoHtml = brand.logoDataUrl
-      ? `<img src="${brand.logoDataUrl}" alt="${esc(brand.agencyName)}" style="height:28px;max-width:150px;object-fit:contain">`
+    const logoHtml = logoUrl
+      ? `<img src="${esc(logoUrl)}" alt="${esc(brand.agencyName)}" style="height:28px;max-width:150px;object-fit:contain">`
       : `<strong style="color:${accent};font-size:16px">${esc(brand.agencyName)}</strong>`;
     const mailHref = `mailto:?subject=${encodeURIComponent(`Fix Google Maps for ${p.name}`)}&body=${encodeURIComponent(`Hi ${brand.senderName},\n\nWe reviewed the Google Maps audit for ${p.name} (${p.health_score}/100) and want to discuss fixing these gaps.\n`)}`;
+    const ratingMeta = Number(p.reviews || 0) > 0
+      ? `${p.rating.toFixed(1)}★ (${p.reviews} reviews)`
+      : "Google Maps Listing Audit";
+    const safeBeforeItemsJson = JSON.stringify((p.gaps || []).slice(0, 4).map((g) => g.title))
+      .replace(/</g, "\\u003c")
+      .replace(/>/g, "\\u003e")
+      .replace(/&/g, "\\u0026");
 
     return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -114,7 +134,7 @@ h1{margin:0 0 8px;font-size:clamp(1.7rem,3.5vw,2.4rem);font-weight:800;letter-sp
     <a class="cta" href="${mailHref}">Book 10-Min Review Call</a>
   </header>
   <h1>Google Maps Audit for ${esc(p.name)}</h1>
-  <p class="sub">${esc(p.neighborhood)}, ${esc(p.city)} · ${esc(p.niche)} · ${p.rating.toFixed(1)}★ (${p.reviews} reviews) · Prepared by ${esc(brand.senderName)}</p>
+  <p class="sub">${esc(p.neighborhood)}, ${esc(p.city)} · ${esc(p.niche)} · ${esc(ratingMeta)} · Prepared by ${esc(brand.senderName)}</p>
   <section class="kpis">
     <div class="kpi"><span>Current GBP Health</span><strong style="color:#B91C1C">${p.health_score}/100</strong></div>
     <div class="kpi"><span>30-Day Target Score</span><strong style="color:#047857">${p.projected_score}/100</strong></div>
@@ -147,7 +167,7 @@ h1{margin:0 0 8px;font-size:clamp(1.7rem,3.5vw,2.4rem);font-weight:800;letter-sp
   </section>
 </div>
 <script>
-const beforeItems = ${JSON.stringify(p.gaps.slice(0, 4).map((g) => g.title))};
+const beforeItems = ${safeBeforeItemsJson};
 const afterItems = [
   "Owner-verified & locked against competitor edits",
   "Direct HTTPS booking link + UTM call/click tracking active",
@@ -195,6 +215,7 @@ show("before");
     win.document.open();
     win.document.write(html);
     win.document.close();
+    win.opener = null;
   }
 
   window.MapPitchFulfillment = {
